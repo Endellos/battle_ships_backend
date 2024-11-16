@@ -1,6 +1,8 @@
 package be.kdg.battleships.domain;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Random;
 import java.util.UUID;
 
 public class GameSession {
@@ -41,15 +43,34 @@ public class GameSession {
         }
     }
 
-    public void startGame(){
+    public void gamePreparation(){
         if (player2 == null || player2.equals(player1) || player1==null) {
             throw new IllegalStateException("Game cannot start without a second player");
         }
         this.startTime = LocalDateTime.now();
-        this.gameStatus = GameStatus.IN_PROGRESS;
-//        this.currentPlayer = player1;
+        setGameStatus(GameStatus.PREPARATION);
     }
 
+    public void startGame(List<Ship> shipsPlayer1, List<Ship> shipsPlayer2){
+
+        setBoard1( new Board(shipsPlayer1));
+        setBoard2(new Board(shipsPlayer2));
+        setGameStatus(GameStatus.IN_PROGRESS);
+        this.currentPlayer = randomlySelectPlayerToPlayFirst();
+    }
+
+    private Player randomlySelectPlayerToPlayFirst(){
+
+        Random random = new Random();
+        int randomNumber = random.nextInt(2) + 1;
+
+        if(randomNumber == 1){
+            return player1;
+        }
+        else{
+            return player2;
+        }
+    }
 
 
     public Move processMove(Player player, Coordinates coordinates) {
