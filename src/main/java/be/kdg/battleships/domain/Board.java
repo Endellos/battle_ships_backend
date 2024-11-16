@@ -61,6 +61,54 @@ public class Board {
     }
 
 
+    public boolean checkIfShipIsSunk(Coordinates coordinates) {
+
+        int shipsListIndex = 0;
+        boolean shipNotFound = true;
+        boolean isShipSunk = false;
+
+        while (shipNotFound && shipsListIndex < ships.size()) {
+            Ship ship = ships.get(shipsListIndex);
+
+            if (ship.getPositions().contains(coordinates)) {
+                shipNotFound = false;
+                ship.setIsSunk(checkIfEveryPositionOfaShipIsHit(ship));
+                isShipSunk = ship.isSunk();
+            }
+            shipsListIndex++;
+        }
+
+        return isShipSunk;
+    }
+
+
+    private boolean checkIfEveryPositionOfaShipIsHit(Ship ship) {
+
+        int positionsOfAShipIndex = 0;
+        boolean allPositionsHit = true;
+
+        while (allPositionsHit && positionsOfAShipIndex < ship.getPositions().size()) {
+
+            Coordinates position = ship.getPositions().get(positionsOfAShipIndex);
+            CellState cellState = boardGrid[position.x()][position.y()];
+            allPositionsHit = cellState == CellState.HIT;
+            positionsOfAShipIndex++;
+        }
+
+        return allPositionsHit;
+    }
+
+
+    public boolean areAllShipsSunk() {
+        for (Ship ship : ships) {
+            if (!ship.isSunk()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+
     public Move applyMove(Coordinates coordinates) {
         int x = coordinates.x();
         int y = coordinates.y();

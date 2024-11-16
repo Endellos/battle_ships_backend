@@ -29,7 +29,7 @@ public class Ship {
         return isSunk;
     }
 
-    public void setSunk(boolean sunk) {
+    public void setIsSunk(boolean sunk) {
         isSunk = sunk;
     }
 
@@ -54,6 +54,8 @@ public class Ship {
 
         return true;
     }
+
+
 
     public Ship(int length, List<Coordinates> positions) {
         try {

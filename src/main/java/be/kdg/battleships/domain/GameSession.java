@@ -84,11 +84,27 @@ public class GameSession {
         // Apply the move
         Move move = targetBoard.applyMove(coordinates);
 
-        // Switch turns if move was valid
+        boolean isShipSunk = targetBoard.checkIfShipIsSunk(coordinates);
+        checkIfGameIsFinished(isShipSunk, targetBoard);
+
         changeTurn();
 
         return move; // Return the result to the frontend
     }
+
+    private void checkIfGameIsFinished(boolean isShipSunk, Board targetBoard){
+
+        if(isShipSunk){
+
+            boolean isTheGameOver = targetBoard.areAllShipsSunk();
+
+            if(isTheGameOver){
+                setGameStatus(GameStatus.ENDED);
+            }
+        }
+
+    }
+
 
     public Player getPlayer1() {
         return player1;
