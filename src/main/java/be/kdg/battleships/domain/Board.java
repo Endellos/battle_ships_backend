@@ -1,8 +1,13 @@
 package be.kdg.battleships.domain;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.List;
 
 public class Board {
+
+    Logger logger= LoggerFactory.getLogger(Board.class);
     private final int size;
 
     private CellState[][] boardGrid;
@@ -21,6 +26,14 @@ public class Board {
                 boardGrid[i][j] = CellState.WATER;
             }
         }
+        for (Ship ship : ships) {
+            try {
+                placeShip(ship);
+            }
+            catch (IllegalArgumentException e) {
+                logger.error("Error placing ship: {}", e.getMessage());
+            }
+        }
     }
 
     public Move applyMove(Coordinates coordinates) {
@@ -34,18 +47,24 @@ public class Board {
 
         // Determine result of move
         CellState currentState = boardGrid[x][y];
-        if (currentState == CellState.SHIP) {
-            boardGrid[x][y] = CellState.HIT; // Update board
-            return new Move(coordinates, CellState.HIT);
-        } else if (currentState == CellState.WATER) {
-            boardGrid[x][y] = CellState.MISS; // Update board
-            return new Move(coordinates, CellState.MISS);
-        } else {
-            // If the cell is already HIT or MISS, return it as is
-            return new Move(coordinates, currentState);
-        }
-    }
 
+        if (currentState == CellState.HIT || currentState == CellState.MISS) {
+            throw new IllegalArgumentException("Cannot hit the same cell twice.");
+        } else {
+            if (currentState == CellState.SHIP) {
+                boardGrid[x][y] = CellState.HIT; // Update board
+                return new Move(coordinates, CellState.HIT);
+            } else if (currentState == CellState.WATER) {
+                boardGrid[x][y] = CellState.MISS; // Update board
+                return new Move(coordinates, CellState.MISS);
+            } else {
+                // If the cell is already HIT or MISS, return it as is
+                return new Move(coordinates, currentState);
+            }
+        }
+
+
+    }
 
 
     // Method to place a ship on the board

@@ -26,6 +26,7 @@ public class GameSession {
         this.gameStatus = GameStatus.IN_PROGRESS;
     }
 
+
     public GameSession (Player player1) {
         this.player1 = player1;
         this.startTime = LocalDateTime.now();
@@ -40,6 +41,14 @@ public class GameSession {
         }
     }
 
+    public void startGame(){
+        if (player2 == null || player2.equals(player1) || player1==null) {
+            throw new IllegalStateException("Game cannot start without a second player");
+        }
+        this.startTime = LocalDateTime.now();
+        this.gameStatus = GameStatus.IN_PROGRESS;
+//        this.currentPlayer = player1;
+    }
 
 
 
