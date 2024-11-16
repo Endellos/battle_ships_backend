@@ -205,5 +205,9 @@ public class Board {
         }
         return true;
     }
+
+    public CellState[][] getBoardGrid() {
+        return boardGrid;
+    }
 }
 
