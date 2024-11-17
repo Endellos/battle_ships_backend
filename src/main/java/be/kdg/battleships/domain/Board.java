@@ -3,6 +3,7 @@ package be.kdg.battleships.domain;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Board {
@@ -18,6 +19,7 @@ public class Board {
         this.boardGrid = new CellState[size][size];
         initializeOrResetBoard();
         alreadySet = false;
+        ships = new ArrayList<>();
     }
 
     public boolean placeShips(List<Ship> ships){
@@ -30,12 +32,13 @@ public class Board {
         }
         catch(IllegalArgumentException e){
             logger.error("Error placing ship: {}", e.getMessage());
-            return false;
+            throw e;
         }
     }
 
 
     private void attemptToPlaceAllShips(List<Ship> ships) {
+        checkIfWeHaveFiveShipsWithTheCorrectSizes(ships);
         ships.forEach(this::placeShip);
     }
 
@@ -48,7 +51,7 @@ public class Board {
         }
     }
 
-    private void checkIfWeHaveFiveCorrectShipsInTheBoard(List<Ship> ships){
+    private void checkIfWeHaveFiveShipsWithTheCorrectSizes(List<Ship> ships){
 
         if(ships.size() != 5){
             throw new IllegalArgumentException("There are not 5 ships!");
@@ -139,8 +142,6 @@ public class Board {
     private void placeShip(Ship ship) {
 
         List<Coordinates> positions = ship.getPositions();
-
-        checkIfWeHaveFiveCorrectShipsInTheBoard(ships);
         checkIfInvalidPositionsOrLengthMismatch(positions, ship);
         checkIfThereIsOverlapOrOutOfBounds(positions);
         placeShipOnGrid(positions);
