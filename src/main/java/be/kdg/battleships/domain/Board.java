@@ -45,67 +45,43 @@ public class Board {
     private void checkIfThereAre5ShipsInTheBoard(List<Ship> ships){
 
         if(ships.size() != 5){
-            throw new IllegalArgumentException("There're 5 ships!");
+            throw new IllegalArgumentException("There are not 5 ships!");
         }
     }
 
     private void checkIfWeHaveTheShipsWithCorrectSize(List<Ship> ships) {
-        long countSize3 = ships.stream().filter(ship -> ship.getLength() == 3).count();
-        long countSize2 = ships.stream().filter(ship -> ship.getLength() == 2).count();
-        long countSize4 = ships.stream().filter(ship -> ship.getLength() == 4).count();
-        long countSize5 = ships.stream().filter(ship -> ship.getLength() == 5).count();
+        long countSize3 = ships.stream().filter(ship -> ship.getPositions().size() == 3).count();
+        long countSize2 = ships.stream().filter(ship -> ship.getPositions().size() == 2).count();
+        long countSize4 = ships.stream().filter(ship -> ship.getPositions().size() == 4).count();
+        long countSize5 = ships.stream().filter(ship -> ship.getPositions().size() == 5).count();
 
         if (countSize3 != 2 || countSize2 != 1 || countSize4 != 1 || countSize5 != 1) {
-            throw new IllegalArgumentException("Ship sizes do not match the required configuration.");
+            throw new IllegalArgumentException("At least one of the ship sizes do not match the required configuration.");
         }
     }
+
 
 
     public boolean checkIfShipIsSunk(Coordinates coordinates) {
-
-        int shipsListIndex = 0;
-        boolean shipNotFound = true;
-        boolean isShipSunk = false;
-
-        while (shipNotFound && shipsListIndex < ships.size()) {
-            Ship ship = ships.get(shipsListIndex);
-
-            if (ship.getPositions().contains(coordinates)) {
-                shipNotFound = false;
-                ship.setIsSunk(checkIfEveryPositionOfaShipIsHit(ship));
-                isShipSunk = ship.isSunk();
-            }
-            shipsListIndex++;
-        }
-
-        return isShipSunk;
+        return ships.stream()
+                .filter(ship -> ship.getPositions().contains(coordinates))
+                .findFirst()
+                .map(ship -> {
+                    boolean isSunk = checkIfEveryPositionOfShipIsHit(ship);
+                    ship.setIsSunk(isSunk);
+                    return isSunk;
+                })
+                .orElse(false); // I return false if no ship contains the coordinates
     }
 
-
-    private boolean checkIfEveryPositionOfaShipIsHit(Ship ship) {
-
-        int positionsOfAShipIndex = 0;
-        boolean allPositionsHit = true;
-
-        while (allPositionsHit && positionsOfAShipIndex < ship.getPositions().size()) {
-
-            Coordinates position = ship.getPositions().get(positionsOfAShipIndex);
-            CellState cellState = boardGrid[position.x()][position.y()];
-            allPositionsHit = cellState == CellState.HIT;
-            positionsOfAShipIndex++;
-        }
-
-        return allPositionsHit;
+    private boolean checkIfEveryPositionOfShipIsHit(Ship ship) {
+        return ship.getPositions().stream()
+                .allMatch(position -> boardGrid[position.x()][position.y()] == CellState.HIT);
     }
 
 
     public boolean areAllShipsSunk() {
-        for (Ship ship : ships) {
-            if (!ship.isSunk()) {
-                return false;
-            }
-        }
-        return true;
+        return ships.stream().allMatch(Ship::isSunk);
     }
 
 
@@ -174,7 +150,7 @@ public class Board {
         for (Coordinates coord : positions) {
             boardGrid[coord.x()][coord.y()] = CellState.SHIP;
         }
-        ships.add(ship);
+//        ships.add(ship);
         return true;
     }
 

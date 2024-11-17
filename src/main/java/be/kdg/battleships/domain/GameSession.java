@@ -74,6 +74,7 @@ public class GameSession {
 
 
     public Move processMove(Player player, Coordinates coordinates) {
+
         if (!player.equals(currentPlayer)) {
             throw new IllegalStateException("Not this player's turn");
         }
@@ -84,6 +85,7 @@ public class GameSession {
         // Apply the move
         Move move = targetBoard.applyMove(coordinates);
 
+        player.addMove(move);
         boolean isShipSunk = targetBoard.checkIfShipIsSunk(coordinates);
         checkIfGameIsFinished(isShipSunk, targetBoard);
 

@@ -1,13 +1,14 @@
 package be.kdg.battleships.domain;
 
+import java.util.List;
 import java.util.UUID;
 
 public class Player {
     private UUID uuid;
 
     private String username;
+    private List<Move> moves;
 
-// list<moves>
     public UUID getUuid() {
         return uuid;
     }
@@ -27,5 +28,13 @@ public class Player {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public List<Move> getMoves() {
+        return moves;
+    }
+
+    public void addMove(Move move) {
+        this.moves.add(move);
     }
 }
