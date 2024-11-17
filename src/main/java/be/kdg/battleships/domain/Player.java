@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.UUID;
 
 public class Player {
-    private UUID uuid;
 
+    private UUID uuid;
     private String username;
     private List<Move> moves;
 
@@ -33,6 +33,8 @@ public class Player {
     public List<Move> getMoves() {
         return moves;
     }
+
+
 
     public void addMove(Move move) {
         this.moves.add(move);

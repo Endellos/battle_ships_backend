@@ -47,16 +47,38 @@ public class GameSession {
         if (player2 == null || player2.equals(player1) || player1==null) {
             throw new IllegalStateException("Game cannot start without a second player");
         }
-        this.startTime = LocalDateTime.now();
         setGameStatus(GameStatus.PREPARATION);
     }
 
-    public void startGame(List<Ship> shipsPlayer1, List<Ship> shipsPlayer2){
+    public boolean placeShipsOnTheBoard(List<Ship> ships, UUID playerUUID){
 
-        setBoard1( new Board(shipsPlayer1));
-        setBoard2(new Board(shipsPlayer2));
-        setGameStatus(GameStatus.IN_PROGRESS);
-        this.currentPlayer = randomlySelectPlayerToPlayFirst();
+        boolean piecesCorrectlyPlaced;
+
+        if(player1.getUuid().equals(playerUUID)){
+
+            board1 = new Board();
+            piecesCorrectlyPlaced = board1.placeShips(ships);
+        }
+        else if(player2.getUuid().equals(playerUUID)){
+
+            board2 = new Board();
+            piecesCorrectlyPlaced = board2.placeShips(ships);
+        }
+        else{
+            throw new IllegalStateException(playerUUID + " does not belong to any of these players");
+        }
+
+        checkIfGameReadyToBeStarted();
+
+        return piecesCorrectlyPlaced;
+    }
+
+    private void checkIfGameReadyToBeStarted(){
+
+        if(board1.isAlreadySet() && board2.isAlreadySet()){
+            this.gameStatus = GameStatus.IN_PROGRESS;
+            this.startTime = LocalDateTime.now();
+        }
     }
 
     private Player randomlySelectPlayerToPlayFirst(){
@@ -75,9 +97,7 @@ public class GameSession {
 
     public Move processMove(Player player, Coordinates coordinates) {
 
-        if (!player.equals(currentPlayer)) {
-            throw new IllegalStateException("Not this player's turn");
-        }
+        checkIfMoveCanBeMade(player);
 
         // Determine target board
         Board targetBoard = (player.equals(player1)) ? board2 : board1;
@@ -92,6 +112,17 @@ public class GameSession {
         changeTurn();
 
         return move; // Return the result to the frontend
+    }
+
+    private void checkIfMoveCanBeMade(Player player){
+
+        if(gameStatus != GameStatus.IN_PROGRESS){
+            throw new IllegalStateException("Game is not in progress");
+        }
+
+        if (!player.equals(currentPlayer)) {
+            throw new IllegalStateException("Not this player's turn");
+        }
     }
 
     private void checkIfGameIsFinished(boolean isShipSunk, Board targetBoard){
