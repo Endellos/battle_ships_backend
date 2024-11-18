@@ -23,21 +23,6 @@ public class Board {
         ships = new ArrayList<>();
     }
 
-    public boolean placeShips(List<Ship> ships){
-
-        try{
-            attemptToPlaceAllShips(ships);
-            alreadySet = true;
-            this.ships = ships;
-            return alreadySet;
-        }
-        catch(IllegalArgumentException e){
-            logger.error("Error placing ship: {}", e.getMessage());
-            throw e;
-        }
-    }
-
-
 
     /////////////////////////////////////////////////////////////////////////////
 
@@ -65,12 +50,12 @@ public class Board {
 
             // Try both positive and negative directions
             List<Coordinate> forwardCoordinates = generatePositions(size, shipPosition, xCoordinate, yCoordinate, true);
-            if (!checkIfThereIsOverlapOrOutOfBounds(forwardCoordinates)) {
+            if (checkIfThereIsNotOverlapOrOutOfBounds(forwardCoordinates)) {
                 return forwardCoordinates;
             }
 
             List<Coordinate> backwardCoordinates = generatePositions(size, shipPosition, xCoordinate, yCoordinate, false);
-            if (!checkIfThereIsOverlapOrOutOfBounds(backwardCoordinates)) {
+            if (checkIfThereIsNotOverlapOrOutOfBounds(backwardCoordinates)) {
                 return backwardCoordinates;
             }
         }
@@ -104,11 +89,6 @@ public class Board {
         return random.nextInt(10);
     }
 
-    private void attemptToPlaceAllShips(List<Ship> ships) {
-        checkIfWeHaveFiveShipsWithTheCorrectSizes(ships);
-        ships.forEach(this::placeShip);
-    }
-
     private void initializeOrResetBoard(){
 
         for (int i = 0; i < size; i++) {
@@ -117,24 +97,6 @@ public class Board {
             }
         }
     }
-
-    private void checkIfWeHaveFiveShipsWithTheCorrectSizes(List<Ship> ships){
-
-        if(ships.size() != 5){
-            throw new IllegalArgumentException("There are not 5 ships!");
-        }
-
-        long countSize3 = ships.stream().filter(ship -> ship.getPositions().size() == 3).count();
-        long countSize2 = ships.stream().filter(ship -> ship.getPositions().size() == 2).count();
-        long countSize4 = ships.stream().filter(ship -> ship.getPositions().size() == 4).count();
-        long countSize5 = ships.stream().filter(ship -> ship.getPositions().size() == 5).count();
-
-        if (countSize3 != 2 || countSize2 != 1 || countSize4 != 1 || countSize5 != 1) {
-            throw new IllegalArgumentException("At least one of the ship sizes does not match the required configuration.");
-        }
-    }
-
-
 
     public boolean checkIfShipIsSunk(Coordinate coordinates) {
         return ships.stream()
@@ -204,16 +166,6 @@ public class Board {
         }
     }
 
-
-    // Method to place a ship on the board
-    private void placeShip(Ship ship) {
-
-        List<Coordinate> positions = ship.getPositions();
-        checkIfInvalidPositionsOrLengthMismatch(positions, ship);
-        checkIfThereIsOverlapOrOutOfBounds(positions);
-        placeShipOnGrid(positions);
-    }
-
     private void placeShipOnGrid(List<Coordinate> positions) {
 
         for (Coordinate coord : positions) {
@@ -222,24 +174,14 @@ public class Board {
 
     }
 
-    private boolean checkIfThereIsOverlapOrOutOfBounds(List<Coordinate> positions){
-
-        boolean isThereOverlap = false;
+    private boolean checkIfThereIsNotOverlapOrOutOfBounds(List<Coordinate> positions){
 
         for (Coordinate coord : positions) {
             if (!isValidCoordinate(coord) || boardGrid[coord.x()][coord.y()] != CellState.WATER) {
-                isThereOverlap = true;
+                return false; 
             }
         }
-
-        return isThereOverlap;
-    }
-
-    private void checkIfInvalidPositionsOrLengthMismatch(List<Coordinate> positions, Ship ship) {
-
-        if (!isValid(positions, ship.getLength())) {
-            throw new IllegalArgumentException("Cannot place ship: Invalid positions or length mismatch.");
-        }
+        return true;
     }
 
 
@@ -248,27 +190,6 @@ public class Board {
         return coord.x() >= 0 && coord.x() < size && coord.y() >= 0 && coord.y() < size;
     }
 
-    // Validate ship placement rules
-    private boolean isValid(List<Coordinate> positions, int length) {
-        // Check length
-        if (positions.size() != length) {
-            return false;
-        }
-
-        // Check adjacency
-        for (int i = 1; i < positions.size(); i++) {
-            Coordinate prev = positions.get(i - 1);
-            Coordinate curr = positions.get(i);
-
-            // Ensure positions are horizontally or vertically adjacent
-            boolean isAdjacent = (prev.x() == curr.x() && Math.abs(prev.y() - curr.y()) == 1)
-                    || (prev.y() == curr.y() && Math.abs(prev.x() - curr.x()) == 1);
-            if (!isAdjacent) {
-                return false;
-            }
-        }
-        return true;
-    }
 
     public CellState[][] getBoardGrid() {
         return boardGrid;
@@ -276,6 +197,14 @@ public class Board {
 
     public boolean isAlreadySet() {
         return alreadySet;
+    }
+
+    public List<Ship> getShips() {
+        return ships;
+    }
+
+    public void setShips(List<Ship> ships) {
+        this.ships = ships;
     }
 }
 
