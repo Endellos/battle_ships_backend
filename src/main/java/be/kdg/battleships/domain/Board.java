@@ -18,7 +18,7 @@ public class Board {
 
     public Board() {
         this.boardGrid = new CellState[size][size];
-        initializeOrResetBoard();
+        initializeBoard();
         alreadySet = false;
         ships = new ArrayList<>();
     }
@@ -35,6 +35,7 @@ public class Board {
             Ship ship = new Ship(size, shipCoordinates);
             this.ships.add(ship);
             placeShipOnGrid(shipCoordinates);
+            this.setAlreadySet(true);
         }
 
         return this;
@@ -89,7 +90,7 @@ public class Board {
         return random.nextInt(10);
     }
 
-    private void initializeOrResetBoard(){
+    private void initializeBoard(){
 
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
@@ -178,7 +179,7 @@ public class Board {
 
         for (Coordinate coord : positions) {
             if (!isValidCoordinate(coord) || boardGrid[coord.x()][coord.y()] != CellState.WATER) {
-                return false; 
+                return false;
             }
         }
         return true;
@@ -197,6 +198,10 @@ public class Board {
 
     public boolean isAlreadySet() {
         return alreadySet;
+    }
+
+    public void setAlreadySet(boolean alreadySet) {
+        this.alreadySet = alreadySet;
     }
 
     public List<Ship> getShips() {

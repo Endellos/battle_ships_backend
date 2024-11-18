@@ -50,29 +50,22 @@ public class GameSession {
         setGameStatus(GameStatus.PREPARATION);
     }
 
-    public boolean placeShipsOnTheBoard(List<Ship> ships, UUID playerUUID){
 
-//        boolean piecesCorrectlyPlaced;
-//
-//        if(player1.getUuid().equals(playerUUID)){
-//
-//            board1 = new Board();
-//            piecesCorrectlyPlaced = board1.placeShips(ships);
-//        }
-//        else if(player2.getUuid().equals(playerUUID)){
-//
-//            board2 = new Board();
-//            piecesCorrectlyPlaced = board2.placeShips(ships);
-//        }
-//        else{
-//            throw new IllegalStateException(playerUUID + " does not belong to any of these players");
-//        }
-//
-//        checkIfGameReadyToBeStarted();
-//
-//        return piecesCorrectlyPlaced;
+    public Board placeShipsOnTheBoard(UUID playerUUID) {
+        Board board = getBoardForPlayer(playerUUID);
+        Board placedBoard = board.placeShipsOnBoard();
+        checkIfGameReadyToBeStarted();
+        return placedBoard;
+    }
 
-        return true;
+    private Board getBoardForPlayer(UUID playerUUID) {
+        if (player1.getUuid().equals(playerUUID)) {
+            return board1 = new Board();
+        } else if (player2.getUuid().equals(playerUUID)) {
+            return board2 = new Board();
+        } else {
+            throw new IllegalStateException(playerUUID + " does not belong to any of these players");
+        }
     }
 
     private void checkIfGameReadyToBeStarted(){
