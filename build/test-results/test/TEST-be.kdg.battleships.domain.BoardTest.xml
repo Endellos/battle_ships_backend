@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="be.kdg.battleships.domain.BoardTest" tests="3" skipped="0" failures="1" errors="0" timestamp="2024-11-18T09:00:42" hostname="LAPTOP-5O531V07" time="1.034">
+  <properties/>
+  <testcase name="testPlaceShipsWithLessThanFiveShips()" classname="be.kdg.battleships.domain.BoardTest" time="0.952"/>
+  <testcase name="testPlaceShipsWithOneOfThemWithASizeThatIsNotExpected()" classname="be.kdg.battleships.domain.BoardTest" time="0.052">
+    <failure message="org.opentest4j.AssertionFailedError: Exception message does not match ==&gt; expected: &lt;At least one of the ship sizes does not match the required configuration.&gt; but was: &lt;Cannot place ship: Invalid positions or length mismatch.&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Exception message does not match ==&gt; expected: &lt;At least one of the ship sizes does not match the required configuration.&gt; but was: &lt;Cannot place ship: Invalid positions or length mismatch.&gt;
+	at app//org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:55)
+	at app//org.junit.jupiter.api.AssertionUtils.failNotEqual(AssertionUtils.java:62)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1152)
+	at app//be.kdg.battleships.domain.BoardTest.testPlaceShipsWithOneOfThemWithASizeThatIsNotExpected(BoardTest.java:149)
+	at java.base@17.0.9/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base@17.0.9/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base@17.0.9/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="testPlaceShipsWithValidInput()" classname="be.kdg.battleships.domain.BoardTest" time="0.026"/>
+  <system-out><![CDATA[10:00:43.574 [Test worker] ERROR be.kdg.battleships.domain.Board -- Error placing ship: There are not 5 ships!
+10:00:43.664 [Test worker] ERROR be.kdg.battleships.domain.Board -- Error placing ship: Cannot place ship: Invalid positions or length mismatch.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
