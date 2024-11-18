@@ -36,7 +36,6 @@ public class Board {
         }
     }
 
-
     private void attemptToPlaceAllShips(List<Ship> ships) {
         checkIfWeHaveFiveShipsWithTheCorrectSizes(ships);
         ships.forEach(this::placeShip);
