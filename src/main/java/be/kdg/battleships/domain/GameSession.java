@@ -95,7 +95,7 @@ public class GameSession {
     }
 
 
-    public Move processMove(Player player, Coordinates coordinates) {
+    public Move processMove(Player player, Coordinate coordinates) {
 
         checkIfMoveCanBeMade(player);
 

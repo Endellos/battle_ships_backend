@@ -5,7 +5,7 @@ import java.util.List;
 public class Ship {
     private int length;
 
-    private List<Coordinates> positions;
+    private List<Coordinate> positions;
 
     private boolean isSunk;
 
@@ -17,11 +17,11 @@ public class Ship {
         this.length = length;
     }
 
-    public List<Coordinates> getPositions() {
+    public List<Coordinate> getPositions() {
         return positions;
     }
 
-    public void setPositions(List<Coordinates> positions) {
+    public void setPositions(List<Coordinate> positions) {
         this.positions = positions;
     }
 
@@ -33,7 +33,7 @@ public class Ship {
         isSunk = sunk;
     }
 
-    private boolean isValid(List<Coordinates> positions, int length) {
+    private boolean isValid(List<Coordinate> positions, int length) {
         // Check length
         if (positions.size() != length) {
             return false;
@@ -41,8 +41,8 @@ public class Ship {
 
         // Check adjacency
         for (int i = 1; i < positions.size(); i++) {
-            Coordinates prev = positions.get(i - 1);
-            Coordinates curr = positions.get(i);
+            Coordinate prev = positions.get(i - 1);
+            Coordinate curr = positions.get(i);
 
             // Ensure positions are horizontally or vertically adjacent
             boolean isAdjacent = (prev.x() == curr.x() && Math.abs(prev.y() - curr.y()) == 1)
@@ -57,7 +57,7 @@ public class Ship {
 
 
 
-    public Ship(int length, List<Coordinates> positions) {
+    public Ship(int length, List<Coordinate> positions) {
         try {
             if (!isValid(positions, length)) {
                 throw new IllegalArgumentException("Invalid ship placement");

@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Board {
 
@@ -34,6 +35,73 @@ public class Board {
             logger.error("Error placing ship: {}", e.getMessage());
             throw e;
         }
+    }
+
+
+
+    /////////////////////////////////////////////////////////////////////////////
+
+    public Board placeShipsOnBoard() {
+
+        int[] shipSizes = {2, 3, 3, 4, 5};
+
+        for (int size : shipSizes) {
+            List<Coordinate> shipCoordinates = createShipPosition(size);
+            Ship ship = new Ship(size, shipCoordinates);
+            this.ships.add(ship);
+            placeShipOnGrid(shipCoordinates);
+        }
+
+        return this;
+    }
+
+    private List<Coordinate> createShipPosition(int size) {
+
+        while (true) {
+
+            ShipPosition shipPosition = randomlySelectTheShipPosition();
+            int xCoordinate = randomlySelectACoordinate();
+            int yCoordinate = randomlySelectACoordinate();
+
+            // Try both positive and negative directions
+            List<Coordinate> forwardCoordinates = generatePositions(size, shipPosition, xCoordinate, yCoordinate, true);
+            if (!checkIfThereIsOverlapOrOutOfBounds(forwardCoordinates)) {
+                return forwardCoordinates;
+            }
+
+            List<Coordinate> backwardCoordinates = generatePositions(size, shipPosition, xCoordinate, yCoordinate, false);
+            if (!checkIfThereIsOverlapOrOutOfBounds(backwardCoordinates)) {
+                return backwardCoordinates;
+            }
+        }
+    }
+
+    private List<Coordinate> generatePositions(int size, ShipPosition shipPosition, int x, int y, boolean forward) {
+
+        List<Coordinate> coordinates = new ArrayList<>();
+
+        for (int i = 0; i < size; i++) {
+            int newX = shipPosition == ShipPosition.VERTICAL ? (forward ? x + i : x - i) : x;
+            int newY = shipPosition == ShipPosition.HORIZONTAL ? (forward ? y + i : y - i) : y;
+            coordinates.add(new Coordinate(newX, newY));
+        }
+        return coordinates;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////
+
+
+
+    private ShipPosition randomlySelectTheShipPosition(){
+
+        Random random = new Random();
+        int randomNumber = random.nextInt(2) + 1;
+        return (randomNumber == 1) ? ShipPosition.VERTICAL : ShipPosition.HORIZONTAL;
+    }
+
+    private  int randomlySelectACoordinate(){
+        Random random = new Random();
+        return random.nextInt(10);
     }
 
     private void attemptToPlaceAllShips(List<Ship> ships) {
@@ -68,7 +136,7 @@ public class Board {
 
 
 
-    public boolean checkIfShipIsSunk(Coordinates coordinates) {
+    public boolean checkIfShipIsSunk(Coordinate coordinates) {
         return ships.stream()
                 .filter(ship -> ship.getPositions().contains(coordinates))
                 .findFirst()
@@ -91,7 +159,7 @@ public class Board {
     }
 
 
-    public Move applyMove(Coordinates coordinates) {
+    public Move applyMove(Coordinate coordinates) {
 
         int x = coordinates.x();
         int y = coordinates.y();
@@ -124,7 +192,7 @@ public class Board {
 
     }
 
-    private Move setCellStateToHitOrMiss(CellState currentState, int x, int y, Coordinates coordinates) {
+    private Move setCellStateToHitOrMiss(CellState currentState, int x, int y, Coordinate coordinates) {
 
         if (currentState == CellState.SHIP) {
             boardGrid[x][y] = CellState.HIT; // Update board
@@ -140,31 +208,34 @@ public class Board {
     // Method to place a ship on the board
     private void placeShip(Ship ship) {
 
-        List<Coordinates> positions = ship.getPositions();
+        List<Coordinate> positions = ship.getPositions();
         checkIfInvalidPositionsOrLengthMismatch(positions, ship);
         checkIfThereIsOverlapOrOutOfBounds(positions);
         placeShipOnGrid(positions);
     }
 
-    private void placeShipOnGrid(List<Coordinates> positions) {
+    private void placeShipOnGrid(List<Coordinate> positions) {
 
-        for (Coordinates coord : positions) {
+        for (Coordinate coord : positions) {
             boardGrid[coord.x()][coord.y()] = CellState.SHIP;
         }
 
     }
 
-    private void checkIfThereIsOverlapOrOutOfBounds(List<Coordinates> positions){
+    private boolean checkIfThereIsOverlapOrOutOfBounds(List<Coordinate> positions){
 
-        for (Coordinates coord : positions) {
+        boolean isThereOverlap = false;
+
+        for (Coordinate coord : positions) {
             if (!isValidCoordinate(coord) || boardGrid[coord.x()][coord.y()] != CellState.WATER) {
-                throw new IllegalArgumentException("Cannot place ship: Overlap or out-of-bounds detected.");
+                isThereOverlap = true;
             }
         }
 
+        return isThereOverlap;
     }
 
-    private void checkIfInvalidPositionsOrLengthMismatch(List<Coordinates> positions, Ship ship) {
+    private void checkIfInvalidPositionsOrLengthMismatch(List<Coordinate> positions, Ship ship) {
 
         if (!isValid(positions, ship.getLength())) {
             throw new IllegalArgumentException("Cannot place ship: Invalid positions or length mismatch.");
@@ -173,12 +244,12 @@ public class Board {
 
 
     // Check if a coordinate is within board bounds
-    private boolean isValidCoordinate(Coordinates coord) {
+    private boolean isValidCoordinate(Coordinate coord) {
         return coord.x() >= 0 && coord.x() < size && coord.y() >= 0 && coord.y() < size;
     }
 
     // Validate ship placement rules
-    private boolean isValid(List<Coordinates> positions, int length) {
+    private boolean isValid(List<Coordinate> positions, int length) {
         // Check length
         if (positions.size() != length) {
             return false;
@@ -186,8 +257,8 @@ public class Board {
 
         // Check adjacency
         for (int i = 1; i < positions.size(); i++) {
-            Coordinates prev = positions.get(i - 1);
-            Coordinates curr = positions.get(i);
+            Coordinate prev = positions.get(i - 1);
+            Coordinate curr = positions.get(i);
 
             // Ensure positions are horizontally or vertically adjacent
             boolean isAdjacent = (prev.x() == curr.x() && Math.abs(prev.y() - curr.y()) == 1)
