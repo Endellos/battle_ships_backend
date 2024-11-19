@@ -1,0 +1,19 @@
+# Ignore the .gitignore file itself
+!.gitignore
+
+# Ignore Gradle-related files
+.gradle/
+gradle/
+gradlew
+gradlew.bat
+settings.gradle
+
+# Ignore IntelliJ IDEA project files
+.idea/
+
+# Ignore Git attributes file
+.gitattributes
+
+
+build
+out/production/resources
