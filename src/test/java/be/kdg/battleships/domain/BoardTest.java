@@ -56,7 +56,7 @@ public class BoardTest {
         });
 
         // Assert: The board is set to alreadySet
-        assertTrue(board.isAlreadySet());
+
 
         // Do not delete this, it is just to print the positions and appreciate the creation of them
 //        board.getShips().forEach(ship -> {

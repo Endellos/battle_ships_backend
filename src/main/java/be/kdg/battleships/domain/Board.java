@@ -13,13 +13,12 @@ public class Board {
     private final int size = 10;
     private CellState[][] boardGrid;
     private List<Ship> ships;
-    private boolean alreadySet;
 
 
     public Board() {
         this.boardGrid = new CellState[size][size];
         initializeBoard();
-        alreadySet = false;
+
         ships = new ArrayList<>();
     }
 
@@ -35,7 +34,7 @@ public class Board {
             Ship ship = new Ship(size, shipCoordinates);
             this.ships.add(ship);
             placeShipOnGrid(shipCoordinates);
-            this.setAlreadySet(true);
+
         }
 
         return this;
@@ -196,13 +195,7 @@ public class Board {
         return boardGrid;
     }
 
-    public boolean isAlreadySet() {
-        return alreadySet;
-    }
 
-    public void setAlreadySet(boolean alreadySet) {
-        this.alreadySet = alreadySet;
-    }
 
     public List<Ship> getShips() {
         return ships;

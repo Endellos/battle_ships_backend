@@ -1,5 +1,6 @@
 package be.kdg.battleships.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -37,6 +38,9 @@ public class Player {
 
 
     public void addMove(Move move) {
+        if (this.moves == null) {
+            this.moves = new ArrayList<>();
+        }
         this.moves.add(move);
     }
 }

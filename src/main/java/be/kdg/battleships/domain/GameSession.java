@@ -1,7 +1,6 @@
 package be.kdg.battleships.domain;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
@@ -24,57 +23,59 @@ public class GameSession {
     public GameSession(Player player1, Player player2) {
         this.player1 = player1;
         this.player2 = player2;
-        this.startTime = LocalDateTime.now();
-        this.gameStatus = GameStatus.IN_PROGRESS;
+        startGame();
     }
 
 
     public GameSession (Player player1) {
         this.player1 = player1;
-        this.startTime = LocalDateTime.now();
+
         this.gameStatus = GameStatus.PENDING;
 
     }
-    public void changeTurn(){
-        if(currentPlayer == player1){
-            currentPlayer = player2;
-        }else{
-            currentPlayer = player1;
-        }
-    }
 
-    public void gamePreparation(){
+    public void changeTurn(){
+//        only change turn if the last move was a miss
+      if (currentPlayer.getMoves().get(currentPlayer.getMoves().size() - 1).cellState().equals(CellState.MISS)){
+          Player otherPlayer = (currentPlayer.equals(player1)) ? player2 : player1;
+          currentPlayer = otherPlayer;
+
+    }}
+
+    private void checkGameReady(){
         if (player2 == null || player2.equals(player1) || player1==null) {
             throw new IllegalStateException("Game cannot start without a second player");
         }
-        setGameStatus(GameStatus.PREPARATION);
+        setGameStatus(GameStatus.IN_PROGRESS);
+        startTime = LocalDateTime.now();
     }
 
 
-    public Board placeShipsOnTheBoard(UUID playerUUID) {
-        Board board = getBoardForPlayer(playerUUID);
-        Board placedBoard = board.placeShipsOnBoard();
-        checkIfGameReadyToBeStarted();
+    public void startGame(){
+        checkGameReady();
+        setBoard1(placeShipsOnTheBoard());
+        setBoard2(placeShipsOnTheBoard());
+        currentPlayer = randomlySelectPlayerToPlayFirst();
+
+    }
+
+    public Board placeShipsOnTheBoard() {
+
+        Board placedBoard = new Board().placeShipsOnBoard();
+
         return placedBoard;
     }
 
-    private Board getBoardForPlayer(UUID playerUUID) {
-        if (player1.getUuid().equals(playerUUID)) {
-            return board1 = new Board();
-        } else if (player2.getUuid().equals(playerUUID)) {
-            return board2 = new Board();
-        } else {
-            throw new IllegalStateException(playerUUID + " does not belong to any of these players");
-        }
-    }
+//    private Board getBoardForPlayer(UUID playerUUID) {
+//        if (player1.getUuid().equals(playerUUID)) {
+//            return board1 = new Board();
+//        } else if (player2.getUuid().equals(playerUUID)) {
+//            return board2 = new Board();
+//        } else {
+//            throw new IllegalStateException(playerUUID + " does not belong to any of these players");
+//        }
+//    }
 
-    private void checkIfGameReadyToBeStarted(){
-
-        if(board1.isAlreadySet() && board2.isAlreadySet()){
-            this.gameStatus = GameStatus.IN_PROGRESS;
-            this.startTime = LocalDateTime.now();
-        }
-    }
 
     private Player randomlySelectPlayerToPlayFirst(){
 
