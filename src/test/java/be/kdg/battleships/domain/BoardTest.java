@@ -81,11 +81,44 @@ public class BoardTest {
     @Test
     void testApplyMoveMiss() {
         // Act: Make a move on a cell with water
-        Move move = board.applyMove(new Coordinate(0, 0)); // Assume (0,0) has no ship
+
+        CellState[][] boardGrid = board.getBoardGrid();
+        Coordinate coordinate = new Coordinate(12, 12);
+
+        for (int row = 0; row < 10; row++) {
+            for (int col = 0; col < 10; col++) {
+                if (boardGrid[row][col] == CellState.WATER) {
+                    coordinate = new Coordinate(row, col);
+                    break;
+                }
+            }
+        }
+
+        Move move = board.applyMove(coordinate);
 
         // Assert: Verify the move registers as a miss
         assertEquals(CellState.MISS, move.cellState());
-        assertEquals(CellState.MISS, board.getBoardGrid()[0][0]);
+        assertEquals(CellState.MISS, board.getBoardGrid()[coordinate.x()][coordinate.y()]);
+    }
+
+    @Test
+    void testApplyMoveCellAlreadyHit() {
+
+        // Arrange: Get a coordinate where there is a ship
+        Coordinate coordinate = board.getShips().get(0).getPositions().get(0);
+        CellState[][] boardGrid = board.getBoardGrid();
+        boardGrid[coordinate.x()][coordinate.y()] = CellState.HIT;
+
+        // Act & Assert: Verify hitting the same cell throws an exception
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> board.applyMove(coordinate));
+        assertEquals("Cannot hit the same cell twice.", exception.getMessage());
+    }
+
+    @Test
+    void testApplyMoveOutOfBounds() {
+        // Act & Assert: Verify an out-of-bounds move throws an exception
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> board.applyMove(new Coordinate(-1, 8)));
+        assertEquals("Move is out of bounds", exception.getMessage());
     }
 
 }
