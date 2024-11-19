@@ -2,6 +2,9 @@ package be.kdg.battleships.domain;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BoardTest {
@@ -12,12 +15,11 @@ public class BoardTest {
     @BeforeEach
     void setUp() {
         board = new Board();
+        board.placeShipsOnBoard();
     }
 
     @Test
-    void testPlaceShipsOnBoard_SuccessfulPlacement() {
-        // Act
-        board.placeShipsOnBoard();
+    void testPlaceShipsOnBoardSuccessfulPlacement() {
 
         // Assert: Ensure that the correct number of ships is placed
         assertEquals(5, board.getShips().size(), "There should be exactly 5 ships on the board.");
@@ -53,8 +55,37 @@ public class BoardTest {
             });
         });
 
-        board.getShips().forEach(ship -> {
-            System.out.println(ship.getPositions());
-        });
+        // Assert: The board is set to alreadySet
+        assertTrue(board.isAlreadySet());
+
+        // Do not delete this, it is just to print the positions and appreciate the creation of them
+//        board.getShips().forEach(ship -> {
+//            System.out.println(ship.getPositions());
+//        });
     }
+
+
+    @Test
+    void testApplyMoveHitShip() {
+        // Arrange: Get a coordinate where there is a ship
+        Coordinate coordinate = board.getShips().get(0).getPositions().get(0);
+
+        // Act: Make a move on the ship position
+        Move move = board.applyMove(coordinate);
+
+        // Assert: Verify the move registers as a hit
+        assertEquals(CellState.HIT, move.cellState());
+        assertEquals(CellState.HIT, board.getBoardGrid()[coordinate.x()][coordinate.y()]);
+    }
+
+    @Test
+    void testApplyMoveMiss() {
+        // Act: Make a move on a cell with water
+        Move move = board.applyMove(new Coordinate(0, 0)); // Assume (0,0) has no ship
+
+        // Assert: Verify the move registers as a miss
+        assertEquals(CellState.MISS, move.cellState());
+        assertEquals(CellState.MISS, board.getBoardGrid()[0][0]);
+    }
+
 }
