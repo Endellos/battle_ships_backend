@@ -13,3 +13,7 @@ settings.gradle
 
 # Ignore Git attributes file
 .gitattributes
+
+
+build
+out/production/resources
