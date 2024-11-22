@@ -1,0 +1,7 @@
+{
+  "eventHeader": {
+    "eventID": "9b4c9f88-402f-4d99-8b1d-e410c4b31fe4",
+    "eventCatalog": "START_GAME_SESSION"
+  },
+  "eventBody": "{\"player1\":{\"uuid\":\"4e441624-0f4b-44c7-b674-c218aac47aba\",\"username\":\"PlayerOne\"},\"player2\":{\"uuid\":\"926f0e62-7d61-418e-a70f-7866f2c614bf\",\"username\":\"PlayerTwo\"}}"
+}
