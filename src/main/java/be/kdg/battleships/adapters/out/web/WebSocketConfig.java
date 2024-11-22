@@ -67,8 +67,14 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry) {
-        registry.enableSimpleBroker("/topic", "/queue");  // Enable message brokers for topics
-        registry.setApplicationDestinationPrefixes("/app");  // Prefix for messages from clients to the server
+        registry.enableSimpleBroker("/gameSession", "/player");  // Enable message brokers for topics
+
+//        /gameID movemade{Move, playerUuidOfPlayerWhoDidTheMode}
+//        /userid gameStarts{gamesessionid, boards, player1Username, player2Username}
+
+        registry.setApplicationDestinationPrefixes("/gameMove");  // Prefix for messages from clients to the server
+//        gamesession, playerid, coordinates
+//
     }
 
     @Override

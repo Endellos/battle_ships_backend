@@ -23,6 +23,7 @@ public class GameSession {
     public GameSession(Player player1, Player player2) {
         this.player1 = player1;
         this.player2 = player2;
+        this.uuid = UUID.randomUUID();
         startGame();
     }
 
@@ -197,5 +198,19 @@ public class GameSession {
 
     public void setCurrentPlayer(Player currentPlayer) {
         this.currentPlayer = currentPlayer;
+    }
+
+    public UUID getUuid() {
+        return uuid;
+    }
+
+    public Board getBoardForPlayer(UUID playerId) {
+        if (playerId.equals(player1.getUuid())) {
+            return board1;
+        } else if (playerId.equals(player2.getUuid())) {
+            return board2;
+        } else {
+            throw new IllegalStateException(playerId + " does not belong to any of these players");
+        }
     }
 }
