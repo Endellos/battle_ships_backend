@@ -49,6 +49,6 @@ public class GameSessionCreatedWSAdapter implements GameSessionCreatedPort {
         messagingTemplate.convertAndSend("/player/"+gameSession.getPlayer2().getUuid()+"/gameStarts", gameSessionDtoForUser2);
 
 
-        logger.info("Sending game session to websocket"+gameSession.toString());
+        logger.info("Sending game session to websocket"+ gameSession);
     }
 }

@@ -61,6 +61,10 @@ public class Board {
         }
     }
 
+    public int getSize() {
+        return size;
+    }
+
     private List<Coordinate> generatePositions(int size, ShipPosition shipPosition, int x, int y, boolean forward) {
 
         List<Coordinate> coordinates = new ArrayList<>();

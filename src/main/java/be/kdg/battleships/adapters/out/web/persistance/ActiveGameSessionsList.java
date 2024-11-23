@@ -1,10 +1,12 @@
 package be.kdg.battleships.adapters.out.web.persistance;
 
 import be.kdg.battleships.domain.GameSession;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Component
 public class ActiveGameSessionsList {
 
     // The single instance of the class
