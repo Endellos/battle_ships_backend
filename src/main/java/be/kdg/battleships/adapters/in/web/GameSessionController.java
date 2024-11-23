@@ -1,6 +1,6 @@
 package be.kdg.battleships.adapters.in.web;
 
-import be.kdg.battleships.ports.in.PlayerDTO;
+import be.kdg.battleships.adapters.dtos.PlayerDTO;
 import be.kdg.battleships.ports.in.StartGameSessionCommand;
 import be.kdg.battleships.ports.in.StartGameSessionUseCase;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -8,7 +8,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 

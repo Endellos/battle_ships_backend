@@ -1,4 +1,4 @@
-package be.kdg.battleships.adapters.out.web.persistance;
+package be.kdg.battleships.adapters.out.persistance;
 
 import be.kdg.battleships.domain.GameSession;
 
