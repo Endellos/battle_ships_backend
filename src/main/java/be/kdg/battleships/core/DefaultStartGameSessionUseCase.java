@@ -36,6 +36,7 @@ public class DefaultStartGameSessionUseCase implements StartGameSessionUseCase {
 
         GameSession gameSession = new GameSession(player1, player2);
         gameSessionCreatedPorts.forEach(gameSessionCreatedPort -> gameSessionCreatedPort.gameSessionCreated(gameSession));
+        logger.info("Game session created: " + gameSession.getUuid());
 
         }
 

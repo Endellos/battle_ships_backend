@@ -135,6 +135,15 @@ public class GameSession {
 
     }
 
+    public Player getPlayerById(UUID playerUUID) {
+        if (player1.getUuid().equals(playerUUID)) {
+            return player1;
+        } else if (player2.getUuid().equals(playerUUID)) {
+            return player2;
+        } else {
+            throw new IllegalStateException(playerUUID + " does not belong to any of these players");
+        }
+    }
 
     public Player getPlayer1() {
         return player1;

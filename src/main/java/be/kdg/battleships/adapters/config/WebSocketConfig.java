@@ -55,8 +55,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
 //        /gameID movemade{Move, playerUuidOfPlayerWhoDidTheMode}
 //        /userid gameStarts{gamesessionid, boards, player1Username, player2Username}
-
-        registry.setApplicationDestinationPrefixes("/gameMove");  // Prefix for messages from clients to the server
+        registry.enableSimpleBroker("/gameMove");
+        registry.setApplicationDestinationPrefixes("/app");  // Prefix for messages from clients to the server
 //        gamesession, playerid, coordinates
 //
     }

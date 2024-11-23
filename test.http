@@ -1,17 +1,19 @@
+
+
+###
 POST http://localhost:8180/realms/BG/protocol/openid-connect/token HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
-#Change the client_id and client_secret to the values you have in your Keycloak client and the username and password to the values you have in your Keycloak user
 
-client_id=bandit-games&client_secret=&username=player1&password=password&grant_type=password&scope=openid
+client_id=battleships-client&client_secret=&username=player1&password=password&grant_type=password&scope=openid
 
-//saving the access token
-{%
+> {%
     client.global.set("access_token", response.body.access_token);
 %}
 
 ### Start Game Session
 POST http://localhost:8080/game/start
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "player1": {
@@ -23,3 +25,56 @@ Content-Type: application/json
     "username": "PlayerTwo"
   }
 }
+
+
+### Get Game Session
+WEBSOCKET ws://localhost:8080/ws/gameMove
+Content-Type: application/json
+Origin: http://localhost:5173
+Authorization: Bearer {{access_token}}
+
+{
+  "gameSessionId": "99e0d03c-c1ba-4daf-af9d-2ec9a2d5af15",
+  "playerId": "4e441624-0f4b-44c7-b674-c218aac47aba",
+  "coordinate": {
+    "x": 3,
+    "y": 5
+  }
+}
+### Connect to WebSocket
+WEBSOCKET ws://localhost:8080/ws
+Origin: http://localhost:5173
+Authorization: Bearer {{access_token}}
+
+
+  "destination": "/app/gameMove",
+  "content-type": "text/plain",
+  "message": "Hello from Postman"
+
+
+
+
+##### Send a STOMP frame (manual message)
+#SEND
+#destination:/gameMove
+#content-type:application/json
+#
+#{
+#  "gameSessionId": "0fd232f4-b4f9-4240-b6cb-95c5ad539456",
+#  "playerId": "4e441624-0f4b-44c7-b674-c218aac47aba",
+#  "coordinate": {
+#    "x": 3,
+#    "y": 5
+#  }
+#}
+#
+#WEBSOCKET ws://localhost:8080/ws
+#Content-Type: application/json // Used for content highlighting only
+#
+#// Request body, for example:
+#
+#
+#
+
+
+###
