@@ -1,4 +1,4 @@
-package be.kdg.battleships.ports.in;
+package be.kdg.battleships.adapters.dtos;
 
 import java.util.UUID;
 

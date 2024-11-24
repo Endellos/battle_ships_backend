@@ -1,9 +1,9 @@
-package be.kdg.battleships.adapters.out.web.persistance;
+package be.kdg.battleships.adapters.out.persistance;
 
 import be.kdg.battleships.domain.GameSession;
 import be.kdg.battleships.ports.out.GameSessionCreatedPort;
 import org.slf4j.Logger;
-import org.springframework.stereotype.Component;;
+import org.springframework.stereotype.Component;
 
 @Component
 public class GameSessionCreatedPersistAdapter implements GameSessionCreatedPort {
