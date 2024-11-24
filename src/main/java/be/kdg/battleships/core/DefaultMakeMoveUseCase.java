@@ -28,9 +28,5 @@ public class DefaultMakeMoveUseCase implements MakeMoveUseCase {
 //        check if ship sunk
 //        check if game over
         moveMadePort.moveMade(new MoveMadeEvent(move, command.playerId()), gameSession.getUuid());
-
-
-
-
     }
 }

@@ -29,8 +29,6 @@ public class DefaultStartGameSessionUseCase implements StartGameSessionUseCase {
     @Override
     public void startGameSession(StartGameSessionCommand command) {
 
-
-
         Player player1 = new Player(command.player1().uuid(), command.player1().username());
         Player player2 = new Player(command.player2().uuid(), command.player2().username());
 
