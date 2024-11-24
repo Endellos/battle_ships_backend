@@ -4,7 +4,7 @@
 POST http://localhost:8180/realms/BG/protocol/openid-connect/token HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
 
-client_id=battleships-client&client_secret=&username=player1&password=password&grant_type=password&scope=openid
+client_id=battleship&client_secret=&username=player&password=password&grant_type=password&scope=openid
 
 > {%
     client.global.set("access_token", response.body.access_token);
@@ -17,11 +17,11 @@ Authorization: Bearer {{access_token}}
 
 {
   "player1": {
-    "uuid": "4e441624-0f4b-44c7-b674-c218aac47aba",
+    "uuid": "163d7353-12a4-462e-8376-3b226a7d2d41",
     "username": "PlayerOne"
   },
   "player2": {
-    "uuid": "926f0e62-7d61-418e-a70f-7866f2c614bf",
+    "uuid": "97c6881c-f6dc-4942-a426-77ecea5f6147",
     "username": "PlayerTwo"
   }
 }
