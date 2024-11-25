@@ -25,6 +25,8 @@ public class DefaultMakeMoveUseCase implements MakeMoveUseCase {
 
         GameSession gameSession = activeGameSessionsList.getGameSessionByUUID(command.gameSessionId());
        Move move =  gameSession.processMove(gameSession.getPlayerById(command.playerId()), command.coordinate());
+        System.out.println(move.cellState());
+        System.out.println(gameSession.getUuid());
 //        check if ship sunk
 //        check if game over
         moveMadePort.moveMade(new MoveMadeEvent(move, command.playerId()), gameSession.getUuid());
