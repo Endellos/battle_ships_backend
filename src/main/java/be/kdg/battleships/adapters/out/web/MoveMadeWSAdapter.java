@@ -1,6 +1,7 @@
 package be.kdg.battleships.adapters.out.web;
 
 import be.kdg.battleships.events.MoveMadeEvent;
+import be.kdg.battleships.events.ShipSunkEvent;
 import be.kdg.battleships.ports.out.MoveMadePort;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
@@ -29,4 +30,11 @@ public class MoveMadeWSAdapter implements MoveMadePort {
         messagingTemplate.convertAndSend("/gameSession/"+gameSessionId+"/moveMade", event);
         logger.info("Move made event sent to websocket");
     }
+
+    @Override
+    public void shipSunk(ShipSunkEvent event, UUID gameSessionId) {
+        messagingTemplate.convertAndSend("/gameSession/"+gameSessionId+"/shipSunk", event);
+        logger.info("Ship sunk event sent to websocket");
+    }
+
 }
