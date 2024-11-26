@@ -2,6 +2,7 @@ package be.kdg.battleships.core;
 
 import be.kdg.battleships.adapters.dtos.ShipDTO;
 import be.kdg.battleships.adapters.out.persistance.ActiveGameSessionsList;
+import be.kdg.battleships.domain.CellState;
 import be.kdg.battleships.domain.GameSession;
 import be.kdg.battleships.domain.Move;
 import be.kdg.battleships.events.MoveMadeEvent;
@@ -28,13 +29,7 @@ public class DefaultMakeMoveUseCase implements MakeMoveUseCase {
 
     @Override
     public void makeMove(MakeMoveCommand command) {
-//
-//        GameSession gameSession = activeGameSessionsList.getGameSessionByUUID(command.gameSessionId());
-//
-//       Move move =  gameSession.processMove(gameSession.getPlayerById(command.playerId()), command.coordinate());
-////        check if ship sunk
-////        check if game over
-//        moveMadePort.moveMade(new MoveMadeEvent(move, command.playerId()), gameSession.getUuid());
+
 
         try {
             GameSession gameSession = activeGameSessionsList.getGameSessionByUUID(command.gameSessionId());
@@ -44,12 +39,13 @@ public class DefaultMakeMoveUseCase implements MakeMoveUseCase {
             );
             moveMadePort.moveMade(new MoveMadeEvent(move, command.playerId()), gameSession.getUuid());
 
-            var ship = gameSession.getShipByCoordinate(command.coordinate(), command.playerId());
+            if (move.cellState().equals(CellState.HIT)){
+            var ship = gameSession.getShipByCoordinate(command.coordinate(),gameSession.getOpponentId(command.playerId()));
             if (ship.isSunk()) {
                 ShipDTO shipDTO = new ShipDTO(ship.getLength(), ship.getPositions());
                 ShipSunkEvent shipSunkEvent = new ShipSunkEvent(shipDTO, gameSession.getOpponentId(command.playerId()));
                 moveMadePort.shipSunk(shipSunkEvent, gameSession.getUuid());
-            }
+            }}
 
         } catch (
                 IllegalStateException e) {
