@@ -36,7 +36,7 @@ public class GameMoveController {
 @MessageMapping("/gameMove")
 public void handleGameMove(@Payload MakeMoveCommand command) {
     // Log or process the incoming message
-    logger.info("IM COMING FROM THE FRONTEND" + command.toString());
+//    logger.info("IM COMING FROM THE FRONTEND" + command.toString());
 
     try {
         makeMoveUseCase.makeMove(command);
