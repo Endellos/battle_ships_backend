@@ -48,7 +48,7 @@ public class DefaultMakeMoveUseCase implements MakeMoveUseCase {
             }}
 
         } catch (
-                IllegalStateException e) {
+                IllegalStateException | IllegalArgumentException e ){
             logger.warn("Move could not be processed: {}", e.getMessage());
             throw new UseCaseException("Move not allowed: " + e.getMessage(), e); // Custom exception for higher layers
         }
