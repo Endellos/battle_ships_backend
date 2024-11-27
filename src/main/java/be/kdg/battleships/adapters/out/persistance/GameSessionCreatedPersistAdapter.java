@@ -3,7 +3,9 @@ package be.kdg.battleships.adapters.out.persistance;
 import be.kdg.battleships.domain.GameSession;
 import be.kdg.battleships.ports.out.GameSessionCreatedPort;
 import org.slf4j.Logger;
+import org.springframework.stereotype.Component;
 
+@Component
 public class GameSessionCreatedPersistAdapter implements GameSessionCreatedPort {
     private static final Logger logger = org.slf4j.LoggerFactory.getLogger(GameSessionCreatedPersistAdapter.class);
     private final ActiveGameSessionsList activeGameSessionsList;

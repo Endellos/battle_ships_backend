@@ -110,6 +110,11 @@ public class GameSession {
 
         return move; // Return the result to the frontend
     }
+    public Ship getShipByCoordinate(Coordinate coordinate, UUID playerUUID) {
+
+        Board targetBoard = getBoardForPlayer(playerUUID);
+       return targetBoard.getShips().stream().filter(ship -> ship.getPositions().contains(coordinate)).findFirst().orElseThrow();
+    }
 
     private void checkIfMoveCanBeMade(Player player){
 
@@ -135,6 +140,25 @@ public class GameSession {
 
     }
 
+    public Player getPlayerById(UUID playerUUID) {
+        if (player1.getUuid().equals(playerUUID)) {
+            return player1;
+        } else if (player2.getUuid().equals(playerUUID)) {
+            return player2;
+        } else {
+            throw new IllegalStateException(playerUUID + " does not belong to any of these players");
+        }
+    }
+
+    public UUID getOpponentId(UUID playerId) {
+        if (player1.getUuid().equals(playerId)) {
+            return player2.getUuid();
+        } else if (player2.getUuid().equals(playerId)) {
+            return player1.getUuid();
+        } else {
+            throw new IllegalStateException(playerId + " does not belong to any of these players");
+        }
+    }
 
     public Player getPlayer1() {
         return player1;

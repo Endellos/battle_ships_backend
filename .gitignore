@@ -17,3 +17,14 @@ settings.gradle
 
 build
 out/production/resources
+
+
+
+# Ignore MySQL socket and other database runtime files
+infrastructure/infrastructure/idp_mysql_data/*
+!infrastructure/infrastructure/idp_mysql_data/*.cnf
+!infrastructure/infrastructure/idp_mysql_data/*.index
+!infrastructure/infrastructure/idp_mysql_data/ib_buffer_pool
+
+# Ignore specific files
+infrastructure/infrastructure/idp_mysql_data/mysql.sock

@@ -55,8 +55,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
 //        /gameID movemade{Move, playerUuidOfPlayerWhoDidTheMode}
 //        /userid gameStarts{gamesessionid, boards, player1Username, player2Username}
-
-        registry.setApplicationDestinationPrefixes("/gameMove");  // Prefix for messages from clients to the server
+        registry.setApplicationDestinationPrefixes("/gameMove");
+        registry.setApplicationDestinationPrefixes("/app");  // Prefix for messages from clients to the server
 //        gamesession, playerid, coordinates
 //
     }
@@ -74,12 +74,17 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         public boolean beforeHandshake(HandshakeRequest request, HandshakeResponse response, WebSocketHandler wsHandler, Map<String, Object> attributes) throws Exception {
             String origin = request.getHeaders().get("Origin").get(0);
             // Explicitly check if the origin is allowed
-            if ("http://localhost:5173".equals(origin)) {
-                return true; // Allow handshake
-            }
-            return false; // Reject handshake if origin is not allowed
+            return "http://localhost:5173".equals(origin); // Allow handshake
+// Reject handshake if origin is not allowed
         }
     }
 
 
+
 }
+
+
+
+
+
+

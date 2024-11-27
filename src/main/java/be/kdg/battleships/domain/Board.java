@@ -9,7 +9,7 @@ import java.util.Random;
 
 public class Board {
 
-    private final Logger logger= LoggerFactory.getLogger(Board.class);
+    private final Logger logger = LoggerFactory.getLogger(Board.class);
     private final int size = 10;
     private CellState[][] boardGrid;
     private List<Ship> ships;
@@ -61,6 +61,10 @@ public class Board {
         }
     }
 
+    public int getSize() {
+        return size;
+    }
+
     private List<Coordinate> generatePositions(int size, ShipPosition shipPosition, int x, int y, boolean forward) {
 
         List<Coordinate> coordinates = new ArrayList<>();
@@ -76,20 +80,25 @@ public class Board {
     ////////////////////////////////////////////////////////////////////////////////
 
 
-
-    private ShipPosition randomlySelectTheShipPosition(){
+    private ShipPosition randomlySelectTheShipPosition() {
 
         Random random = new Random();
         int randomNumber = random.nextInt(2) + 1;
         return (randomNumber == 1) ? ShipPosition.VERTICAL : ShipPosition.HORIZONTAL;
     }
 
-    private  int randomlySelectACoordinate(){
+    private int randomlySelectACoordinate() {
         Random random = new Random();
         return random.nextInt(10);
     }
 
-    private void initializeBoard(){
+
+    /**
+     * Initializes the board by setting all cells to WATER.
+     * This method iterates over the entire board grid and sets each cell to the default state of WATER.
+     */
+//    public for testing
+    public void initializeBoard() {
 
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
@@ -139,6 +148,21 @@ public class Board {
         return move;
     }
 
+//    for testing
+    public void placeShip(Ship ship) {
+        // Ensure the ship's coordinates do not overlap or go out of bounds
+        if (!checkIfThereIsNotOverlapOrOutOfBounds(ship.getPositions())) {
+            throw new IllegalArgumentException("Ship position is invalid: overlaps or out of bounds.");
+        }
+
+        // Add the ship to the list and update the board grid
+        ships.add(ship);
+        placeShipOnGrid(ship.getPositions());
+
+        logger.info("Ship placed on the board: {}", ship.getPositions());
+    }
+
+
     private void checkIfValidCoordinates(int x, int y) {
 
         if (x < 0 || x >= size || y < 0 || y >= size) {
@@ -159,12 +183,12 @@ public class Board {
         if (currentState == CellState.SHIP) {
             boardGrid[x][y] = CellState.HIT; // Update board
             return new Move(coordinates, CellState.HIT);
-        }
-        else{
+        } else {
             boardGrid[x][y] = CellState.MISS; // Update board
             return new Move(coordinates, CellState.MISS);
         }
     }
+
 
     private void placeShipOnGrid(List<Coordinate> positions) {
 
@@ -174,7 +198,7 @@ public class Board {
 
     }
 
-    private boolean checkIfThereIsNotOverlapOrOutOfBounds(List<Coordinate> positions){
+    private boolean checkIfThereIsNotOverlapOrOutOfBounds(List<Coordinate> positions) {
 
         for (Coordinate coord : positions) {
             if (!isValidCoordinate(coord) || boardGrid[coord.x()][coord.y()] != CellState.WATER) {
@@ -194,7 +218,6 @@ public class Board {
     public CellState[][] getBoardGrid() {
         return boardGrid;
     }
-
 
 
     public List<Ship> getShips() {

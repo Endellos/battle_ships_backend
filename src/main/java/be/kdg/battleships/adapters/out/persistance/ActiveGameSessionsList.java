@@ -1,10 +1,13 @@
 package be.kdg.battleships.adapters.out.persistance;
 
 import be.kdg.battleships.domain.GameSession;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
+@Component
 public class ActiveGameSessionsList {
 
     // The single instance of the class
@@ -38,4 +41,11 @@ public class ActiveGameSessionsList {
     public void removeGameSession(GameSession session) {
         activeGameSessions.remove(session);
     }
+    public void removeGameSessionByUUID(UUID uuid) {
+        activeGameSessions.removeIf(session -> session.getUuid().equals(uuid));
+    }
+    public GameSession getGameSessionByUUID(UUID uuid) {
+        return activeGameSessions.stream().filter(session -> session.getUuid().equals(uuid)).findFirst().orElse(null);
+    }
+
 }

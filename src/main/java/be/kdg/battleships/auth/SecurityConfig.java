@@ -54,7 +54,7 @@ public class SecurityConfig {
                     return config;
                 }))
                 .authorizeHttpRequests((authorize) -> authorize
-                        .requestMatchers("/ws").permitAll()  // Allow WebSocket connections without authentication
+                        .requestMatchers("/ws/*", "/ws").permitAll()  // Allow WebSocket connections without authentication
                         .anyRequest().authenticated()) // Secure other endpoints
                 .sessionManagement(mgmt -> mgmt.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .oauth2ResourceServer(rs -> rs.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())));
