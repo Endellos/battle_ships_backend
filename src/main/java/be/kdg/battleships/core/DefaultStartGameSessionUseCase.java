@@ -38,9 +38,4 @@ public class DefaultStartGameSessionUseCase implements StartGameSessionUseCase {
 
         }
 
-
-
-
-
-
     }
