@@ -36,18 +36,18 @@ public class RabbitMQModuleTopology {
     }
 
 
-    @Bean
-    TopicExchange achievementsEventsTopicExchange() {
-        return new TopicExchange(ACHIEVEMENTS_EXCHANGE);
-    }
-    @Bean
-    Queue achievementsEventsQueue() {
-        return new Queue(ACHIEVEMENTS_QUEUE);
-    }
-
-    @Bean
-    Binding bindAchievementsQueueToTopic(TopicExchange achievementsEventsTopicExchange, Queue achievementsEventsQueue) {
-        return BindingBuilder.bind(achievementsEventsQueue).to(achievementsEventsTopicExchange).with("achievements.*");
-    }
+//    @Bean
+//    TopicExchange achievementsEventsTopicExchange() {
+//        return new TopicExchange(ACHIEVEMENTS_EXCHANGE);
+//    }
+//    @Bean
+//    Queue achievementsEventsQueue() {
+//        return new Queue(ACHIEVEMENTS_QUEUE);
+//    }
+//
+//    @Bean
+//    Binding bindAchievementsQueueToTopic(TopicExchange achievementsEventsTopicExchange, Queue achievementsEventsQueue) {
+//        return BindingBuilder.bind(achievementsEventsQueue).to(achievementsEventsTopicExchange).with("achievements.*");
+//    }
 
 }
