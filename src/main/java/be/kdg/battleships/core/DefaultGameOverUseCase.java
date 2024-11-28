@@ -40,7 +40,7 @@ public class DefaultGameOverUseCase implements GameOverUseCase {
         try {
             loserMoves = loser.getMoves().stream().map(Move::cellState).toList();
         } catch (NullPointerException e) {
-            e.printStackTrace();
+
             loserMoves = new ArrayList<>();
         }
 

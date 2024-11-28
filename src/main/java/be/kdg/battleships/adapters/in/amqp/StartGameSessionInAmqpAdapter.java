@@ -26,7 +26,7 @@ public class StartGameSessionInAmqpAdapter {
         this.objectMapper = objectMapper;
     }
 
-    @RabbitListener(queues = RabbitMQModuleTopology.LOBBY_QUEUE, messageConverter = "#{jackson2JsonMessageConverter}")
+    @RabbitListener(queues = RabbitMQModuleTopology.MATCH_MAKING_QUEUE, messageConverter = "#{jackson2JsonMessageConverter}")
     public void handleStartGameSession(EventMessage eventMessage) {
         logger.info(eventMessage.toString());
         eventMessage.getEventBody();

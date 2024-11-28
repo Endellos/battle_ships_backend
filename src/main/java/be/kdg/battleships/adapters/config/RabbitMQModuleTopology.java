@@ -1,39 +1,100 @@
 package be.kdg.battleships.adapters.config;
 
 import org.springframework.amqp.core.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class RabbitMQModuleTopology {
 
+    public static final String MATCH_MAKING_QUEUE = "match_making_q";
+    public static final String ACH_QUEUE = "user_finished_game_session_q";
+    public static final String ACH_EXCHANGE = "achievement_exchange";
 
-    public static final String LOBBY_EXCHANGE = "lobby-commands";
-    public static final String LOBBY_QUEUE = "lobby-queue";
-
-    public static final String ACHIEVEMENTS_EXCHANGE = "achievements-events";
-
-    public static final String ACHIEVEMENTS_QUEUE = "achievements-queue";
-
+    @Autowired
+    private AmqpAdmin amqpAdmin;
 
 
 
+    // LOBBY EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 
+    @Bean
+    DirectExchange lobbyExchange() {
+        DirectExchange exchange = new DirectExchange("lobby_exchange");
+        amqpAdmin.declareExchange(exchange);
+        return exchange;
+    }
+
+    @Bean
+    Queue lobbyQueue() {
+        Queue queue = new Queue("match_making_q", false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+    @Bean
+    Binding bindLobbyExchangeToMatchMakingQueue() {
+        Binding binding = BindingBuilder.bind(lobbyQueue())
+                .to(lobbyExchange())
+                .with("battleships.match_making");
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
+
+
+    @Bean
+    TopicExchange achievementExchange() {
+        TopicExchange exchange = new TopicExchange(ACH_EXCHANGE);
+        amqpAdmin.declareExchange(exchange);
+        return exchange;
+    }
+
+
+    @Bean
+    Queue userFinishedAGameSessionQueue() {
+        Queue queue = new Queue(ACH_QUEUE, false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+
+
+    @Bean
+    Binding bindAchievementExchangeToUserFinishedGameSessionQueue() {
+        Binding binding = BindingBuilder.bind(userFinishedAGameSessionQueue())
+                .to(achievementExchange())
+                .with("battleships.user_finished_game_session");
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
+
+//    public static final String LOBBY_EXCHANGE = "lobby-commands";
+//    public static final String LOBBY_QUEUE = "lobby-queue";
+//
+//    public static final String ACHIEVEMENTS_EXCHANGE = "achievements-events";
+//
+//    public static final String ACHIEVEMENTS_QUEUE = "achievements-queue";
+//
+//
+//
+//
+//
+////    }
+//
+//    @Bean
+//    TopicExchange lobbyEventsTopicExchange() {
+//        return new TopicExchange(LOBBY_EXCHANGE);
 //    }
-
-    @Bean
-    TopicExchange lobbyEventsTopicExchange() {
-        return new TopicExchange(LOBBY_EXCHANGE);
-    }
-    @Bean
-    Queue lobbyEventsQueue() {
-        return new Queue(LOBBY_QUEUE);
-    }
-
-    @Bean
-    Binding bindLobbyQueueToTopic(TopicExchange lobbyTopicExchange, Queue lobbyQueue) {
-        return BindingBuilder.bind(lobbyQueue).to(lobbyTopicExchange).with("battleships.*");
-    }
+//    @Bean
+//    Queue lobbyEventsQueue() {
+//        return new Queue(LOBBY_QUEUE);
+//    }
+//
+//    @Bean
+//    Binding bindLobbyQueueToTopic(TopicExchange lobbyTopicExchange, Queue lobbyQueue) {
+//        return BindingBuilder.bind(lobbyQueue).to(lobbyTopicExchange).with("battleships.*");
+//    }
 
 
 //    @Bean
@@ -49,5 +110,6 @@ public class RabbitMQModuleTopology {
 //    Binding bindAchievementsQueueToTopic(TopicExchange achievementsEventsTopicExchange, Queue achievementsEventsQueue) {
 //        return BindingBuilder.bind(achievementsEventsQueue).to(achievementsEventsTopicExchange).with("achievements.*");
 //    }
+
 
 }
