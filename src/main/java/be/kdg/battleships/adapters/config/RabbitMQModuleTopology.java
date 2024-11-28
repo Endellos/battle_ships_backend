@@ -11,6 +11,13 @@ public class RabbitMQModuleTopology {
     public static final String LOBBY_EXCHANGE = "lobby-commands";
     public static final String LOBBY_QUEUE = "lobby-queue";
 
+    public static final String ACHIEVEMENTS_EXCHANGE = "achievements-events";
+
+    public static final String ACHIEVEMENTS_QUEUE = "achievements-queue";
+
+
+
+
 
 //    }
 
@@ -24,8 +31,23 @@ public class RabbitMQModuleTopology {
     }
 
     @Bean
-    Binding bindGateQueueToTopic(TopicExchange lobbyTopicExchange, Queue lobbyQueue) {
+    Binding bindLobbyQueueToTopic(TopicExchange lobbyTopicExchange, Queue lobbyQueue) {
         return BindingBuilder.bind(lobbyQueue).to(lobbyTopicExchange).with("battleships.*");
+    }
+
+
+    @Bean
+    TopicExchange achievementsEventsTopicExchange() {
+        return new TopicExchange(ACHIEVEMENTS_EXCHANGE);
+    }
+    @Bean
+    Queue achievementsEventsQueue() {
+        return new Queue(ACHIEVEMENTS_QUEUE);
+    }
+
+    @Bean
+    Binding bindAchievementsQueueToTopic(TopicExchange achievementsEventsTopicExchange, Queue achievementsEventsQueue) {
+        return BindingBuilder.bind(achievementsEventsQueue).to(achievementsEventsTopicExchange).with("achievements.*");
     }
 
 }

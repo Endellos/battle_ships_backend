@@ -1,4 +1,4 @@
-package be.kdg.battleships.adapters.dtos;
+package be.kdg.battleships.dtos;
 
 import be.kdg.battleships.domain.CellState;
 

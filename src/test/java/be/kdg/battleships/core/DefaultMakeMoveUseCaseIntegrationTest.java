@@ -1,6 +1,5 @@
 package be.kdg.battleships.core;
 
-import be.kdg.battleships.adapters.dtos.ShipDTO;
 import be.kdg.battleships.adapters.out.persistance.ActiveGameSessionsList;
 import be.kdg.battleships.domain.*;
 import be.kdg.battleships.events.MoveMadeEvent;
@@ -25,6 +24,7 @@ public class DefaultMakeMoveUseCaseIntegrationTest {
     private ActiveGameSessionsList activeGameSessionsList;
     private MoveMadePort moveMadePort;
     private DefaultMakeMoveUseCase makeMoveUseCase;
+    private DefaultGameOverUseCase gameOverUseCase;
 
     private GameSession gameSession;
     private UUID gameSessionId;
@@ -43,7 +43,7 @@ public class DefaultMakeMoveUseCaseIntegrationTest {
         moveMadePort = mock(MoveMadePort.class);
 
         // Initialize DefaultMakeMoveUseCase
-        makeMoveUseCase = new DefaultMakeMoveUseCase(activeGameSessionsList, moveMadePort);
+        makeMoveUseCase = new DefaultMakeMoveUseCase(activeGameSessionsList, moveMadePort, gameOverUseCase);
 
         // Set up players and game session
         player1Id = UUID.randomUUID();

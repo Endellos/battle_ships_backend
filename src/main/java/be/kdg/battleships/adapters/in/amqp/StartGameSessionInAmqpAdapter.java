@@ -2,7 +2,7 @@ package be.kdg.battleships.adapters.in.amqp;
 
 import be.kdg.battleships.adapters.config.RabbitMQModuleTopology;
 import be.kdg.battleships.adapters.config.events.EventMessage;
-import be.kdg.battleships.adapters.dtos.PlayerDTO;
+import be.kdg.battleships.dtos.PlayerDTO;
 import be.kdg.battleships.ports.in.StartGameSessionCommand;
 import be.kdg.battleships.ports.in.StartGameSessionUseCase;
 import com.fasterxml.jackson.core.JsonProcessingException;
