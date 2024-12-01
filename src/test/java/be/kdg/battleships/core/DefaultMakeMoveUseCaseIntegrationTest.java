@@ -59,17 +59,25 @@ public class DefaultMakeMoveUseCaseIntegrationTest {
         activeGameSessionsList.addGameSession(gameSession);
 
         // Add a ship to Player 2's board for testing
-        Ship ship = new Ship(3, List.of(
+        Ship ship1 = new Ship(3, List.of(
                 new Coordinate(1, 1),
                 new Coordinate(1, 2),
                 new Coordinate(1, 3)
+        ));
+//        add another ship so sinking ship one doesn't end the game
+
+        Ship ship2 = new Ship(3, List.of(
+                new Coordinate(2, 1),
+                new Coordinate(2, 2),
+                new Coordinate(2, 3)
         ));
 //        make board grid empty
         gameSession.getBoardForPlayer(gameSession.getOpponentId(player1Id)).initializeBoard();
 //        remove all ships that are initialised by default
         gameSession.getBoardForPlayer(gameSession.getOpponentId(player1Id)).setShips(new ArrayList<>());
 
-        gameSession.getBoardForPlayer(gameSession.getOpponentId(player1Id)).placeShip(ship);
+        gameSession.getBoardForPlayer(gameSession.getOpponentId(player1Id)).placeShip(ship1);
+        gameSession.getBoardForPlayer(gameSession.getOpponentId(player1Id)).placeShip(ship2);
     }
 
     @Test
@@ -99,7 +107,7 @@ public class DefaultMakeMoveUseCaseIntegrationTest {
     @Test
     public void testMakeMove_Miss() {
         // Arrange
-        Coordinate coordinate = new Coordinate(2, 2); // Miss coordinate
+        Coordinate coordinate = new Coordinate(9, 2); // Miss coordinate
         MakeMoveCommand command = new MakeMoveCommand(gameSessionId, player1Id, coordinate);
 
         // Act

@@ -1,6 +1,7 @@
 package be.kdg.battleships.adapters.out.persistance;
 
 import be.kdg.battleships.domain.GameSession;
+import be.kdg.battleships.ports.out.GameSessionRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -8,7 +9,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Component
-public class ActiveGameSessionsList {
+public class ActiveGameSessionsList implements GameSessionRepository {
 
     // The single instance of the class
     private static ActiveGameSessionsList instance;
@@ -30,22 +31,34 @@ public class ActiveGameSessionsList {
     }
 
     // Methods to manipulate the game sessions
+    @Override
     public List<GameSession> getActiveGameSessions() {
         return activeGameSessions;
     }
 
+    @Override
     public void addGameSession(GameSession session) {
         activeGameSessions.add(session);
     }
 
+    @Override
     public void removeGameSession(GameSession session) {
         activeGameSessions.remove(session);
     }
+
+    @Override
     public void removeGameSessionByUUID(UUID uuid) {
         activeGameSessions.removeIf(session -> session.getUuid().equals(uuid));
     }
+    @Override
     public GameSession getGameSessionByUUID(UUID uuid) {
         return activeGameSessions.stream().filter(session -> session.getUuid().equals(uuid)).findFirst().orElse(null);
     }
+
+    @Override
+    public void updateGameSession(GameSession gameSession) {
+//        don't do anything
+    }
+
 
 }

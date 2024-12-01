@@ -12,6 +12,11 @@ public class RabbitMQModuleTopology {
     public static final String ACH_QUEUE = "user_finished_game_session_q";
     public static final String ACH_EXCHANGE = "achievement_exchange";
 
+    // Constants for Data Analytics
+    public static final String DATA_ANALYTICS_QUEUE = "data_analytics_q";
+    public static final String DATA_ANALYTICS_EXCHANGE = "data_analytics_exchange";
+
+
     @Autowired
     private AmqpAdmin amqpAdmin;
 
@@ -42,7 +47,7 @@ public class RabbitMQModuleTopology {
         return binding;
     }
 
-
+    // Achievement EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
     @Bean
     TopicExchange achievementExchange() {
         TopicExchange exchange = new TopicExchange(ACH_EXCHANGE);
@@ -68,6 +73,34 @@ public class RabbitMQModuleTopology {
         amqpAdmin.declareBinding(binding);
         return binding;
     }
+
+    // Data analytics EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
+
+
+
+    @Bean
+    DirectExchange dataAnalyticsExchange() {
+        DirectExchange exchange = new DirectExchange(DATA_ANALYTICS_EXCHANGE);
+        amqpAdmin.declareExchange(exchange);
+        return exchange;
+    }
+
+    @Bean
+    Queue dataAnalyticsQueue() {
+        Queue queue = new Queue(DATA_ANALYTICS_QUEUE, false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+    @Bean
+    Binding bindDataAnalyticsExchangeToQueue() {
+        Binding binding = BindingBuilder.bind(dataAnalyticsQueue())
+                .to(dataAnalyticsExchange())
+                .with("game.over");
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
+
 
 //    public static final String LOBBY_EXCHANGE = "lobby-commands";
 //    public static final String LOBBY_QUEUE = "lobby-queue";

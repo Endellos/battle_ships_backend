@@ -13,6 +13,7 @@ import be.kdg.battleships.exceptions.UseCaseException;
 import be.kdg.battleships.ports.in.GameOverUseCase;
 import be.kdg.battleships.ports.in.MakeMoveCommand;
 import be.kdg.battleships.ports.in.MakeMoveUseCase;
+import be.kdg.battleships.ports.out.GameSessionRepository;
 import be.kdg.battleships.ports.out.MoveMadePort;
 import org.slf4j.Logger;
 import org.springframework.stereotype.Service;
@@ -24,15 +25,15 @@ import java.util.UUID;
 @Service
 public class DefaultMakeMoveUseCase implements MakeMoveUseCase {
 
-    private final ActiveGameSessionsList activeGameSessionsList;
+    private final GameSessionRepository gameSessionRepository;
 
     private final Logger logger = org.slf4j.LoggerFactory.getLogger(DefaultMakeMoveUseCase.class);
     private MoveMadePort moveMadePort;
 
     private GameOverUseCase gameOverUseCase;
 
-    public DefaultMakeMoveUseCase(ActiveGameSessionsList activeGameSessionsList, MoveMadePort moveMadePort, GameOverUseCase gameOverUseCase) {
-        this.activeGameSessionsList = activeGameSessionsList;
+    public DefaultMakeMoveUseCase(GameSessionRepository gameSessionRepository, MoveMadePort moveMadePort, GameOverUseCase gameOverUseCase) {
+        this.gameSessionRepository = gameSessionRepository;
         this.moveMadePort = moveMadePort;
         this.gameOverUseCase = gameOverUseCase;
     }
@@ -42,7 +43,7 @@ public class DefaultMakeMoveUseCase implements MakeMoveUseCase {
 
 
         try {
-            GameSession gameSession = activeGameSessionsList.getGameSessionByUUID(command.gameSessionId());
+            GameSession gameSession = gameSessionRepository.getGameSessionByUUID(command.gameSessionId());
             Move move = gameSession.processMove(
                     gameSession.getPlayerById(command.playerId()),
                     command.coordinate()
@@ -58,9 +59,11 @@ public class DefaultMakeMoveUseCase implements MakeMoveUseCase {
                 ShipSunkEvent shipSunkEvent = new ShipSunkEvent(shipDTO, gameSession.getOpponentId(command.playerId()));
                 moveMadePort.shipSunk(shipSunkEvent, gameSession.getUuid());
 
+                gameSessionRepository.updateGameSession(gameSession);
+
 //                check if game is over
                 if (gameSession.isGameOver()) {
-//                  TODO: implement game over
+
                     logger.info("Game over");
                     gameOverUseCase.handelGameOver(gameSession);
 
