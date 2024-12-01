@@ -1,6 +1,6 @@
 package be.kdg.battleships.core;
 
-import be.kdg.battleships.adapters.dtos.PlayerDTO;
+import be.kdg.battleships.dtos.PlayerDTO;
 import be.kdg.battleships.adapters.out.persistance.ActiveGameSessionsList;
 import be.kdg.battleships.adapters.out.persistance.GameSessionCreatedPersistAdapter;
 import be.kdg.battleships.domain.GameSession;

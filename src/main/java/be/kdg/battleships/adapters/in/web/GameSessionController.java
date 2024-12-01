@@ -1,6 +1,6 @@
 package be.kdg.battleships.adapters.in.web;
 
-import be.kdg.battleships.adapters.dtos.PlayerDTO;
+import be.kdg.battleships.dtos.PlayerDTO;
 import be.kdg.battleships.ports.in.StartGameSessionCommand;
 import be.kdg.battleships.ports.in.StartGameSessionUseCase;
 import com.fasterxml.jackson.core.JsonProcessingException;

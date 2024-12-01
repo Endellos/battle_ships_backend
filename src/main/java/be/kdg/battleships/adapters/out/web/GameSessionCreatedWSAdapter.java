@@ -1,7 +1,7 @@
 package be.kdg.battleships.adapters.out.web;
 
-import be.kdg.battleships.adapters.dtos.BoardDTO;
-import be.kdg.battleships.adapters.dtos.GameStartedDTO;
+import be.kdg.battleships.dtos.BoardDTO;
+import be.kdg.battleships.dtos.GameStartedDTO;
 import be.kdg.battleships.domain.GameSession;
 import be.kdg.battleships.ports.out.GameSessionCreatedPort;
 import com.fasterxml.jackson.databind.ObjectMapper;

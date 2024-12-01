@@ -2,7 +2,8 @@ package be.kdg.battleships.adapters.in.amqp;
 
 import be.kdg.battleships.adapters.config.RabbitMQModuleTopology;
 import be.kdg.battleships.adapters.config.events.EventMessage;
-import be.kdg.battleships.adapters.dtos.PlayerDTO;
+import be.kdg.battleships.dtos.PlayerDTO;
+import be.kdg.battleships.events.PlayerFinishedGameSessionEvent;
 import be.kdg.battleships.ports.in.StartGameSessionCommand;
 import be.kdg.battleships.ports.in.StartGameSessionUseCase;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -26,7 +27,7 @@ public class StartGameSessionInAmqpAdapter {
         this.objectMapper = objectMapper;
     }
 
-    @RabbitListener(queues = RabbitMQModuleTopology.LOBBY_QUEUE, messageConverter = "#{jackson2JsonMessageConverter}")
+    @RabbitListener(queues = RabbitMQModuleTopology.MATCH_MAKING_QUEUE, messageConverter = "#{jackson2JsonMessageConverter}")
     public void handleStartGameSession(EventMessage eventMessage) {
         logger.info(eventMessage.toString());
         eventMessage.getEventBody();
@@ -47,5 +48,6 @@ public class StartGameSessionInAmqpAdapter {
         }
 
     }
+
 
 }

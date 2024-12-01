@@ -35,6 +35,19 @@ public class GameSession {
 
     }
 
+    public boolean isGameOver() {
+        return gameStatus.equals(GameStatus.ENDED);
+    }
+    public Player getWinner() {
+        if (!isGameOver()) {
+            throw new IllegalStateException("Game is not over yet");
+        }
+        if (getBoardForPlayer(player1.getUuid()).areAllShipsSunk()) {
+            return player2;
+        } else {
+            return player1;
+        }
+    }
     public void changeTurn(){
 //        only change turn if the last move was a miss
       if (currentPlayer.getMoves().get(currentPlayer.getMoves().size() - 1).cellState().equals(CellState.MISS)){
@@ -135,8 +148,17 @@ public class GameSession {
 
             if(isTheGameOver){
                 setGameStatus(GameStatus.ENDED);
+                setEndTime(LocalDateTime.now());
             }
         }
+
+    }
+
+    public void resignGame(UUID playerUUID){
+        setGameStatus(GameStatus.ENDED);
+        setEndTime(LocalDateTime.now());
+
+      getBoardForPlayer(playerUUID).getShips().forEach(ship -> ship.setIsSunk(true));
 
     }
 
