@@ -154,6 +154,14 @@ public class GameSession {
 
     }
 
+    public void resignGame(UUID playerUUID){
+        setGameStatus(GameStatus.ENDED);
+        setEndTime(LocalDateTime.now());
+
+      getBoardForPlayer(playerUUID).getShips().forEach(ship -> ship.setIsSunk(true));
+
+    }
+
     public Player getPlayerById(UUID playerUUID) {
         if (player1.getUuid().equals(playerUUID)) {
             return player1;

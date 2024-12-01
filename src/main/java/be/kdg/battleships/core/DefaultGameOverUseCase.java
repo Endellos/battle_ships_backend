@@ -35,12 +35,13 @@ public class DefaultGameOverUseCase implements GameOverUseCase {
         Player winner = gameSession.getWinner();
         UUID loserId = gameSession.getOpponentId(winner.getUuid());
         Player loser = gameSession.getPlayerById(loserId);
-        List<CellState> winnerMoves = winner.getMoves().stream().map(Move::cellState).toList();
+        List<CellState> winnerMoves;
         List<CellState> loserMoves;
         try {
+            winnerMoves = winner.getMoves().stream().map(Move::cellState).toList();
             loserMoves = loser.getMoves().stream().map(Move::cellState).toList();
         } catch (NullPointerException e) {
-
+            winnerMoves = new ArrayList<>();
             loserMoves = new ArrayList<>();
         }
 
