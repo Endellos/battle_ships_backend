@@ -1,3 +1,5 @@
+
+
 ###
 POST http://localhost:8180/realms/BG/protocol/openid-connect/token HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
@@ -15,11 +17,11 @@ Authorization: Bearer {{access_token}}
 
 {
   "player1": {
-    "uuid": "163d7353-12a4-462e-8376-3b226a7d2d41",
+    "uuid": "cc3e99dc-fde8-404a-8ff2-d8d3837f5d83",
     "username": "PlayerOne"
   },
   "player2": {
-    "uuid": "97c6881c-f6dc-4942-a426-77ecea5f6147",
+    "uuid": "d6ff89ab-7c78-46b9-b78c-7def15eab9d4",
     "username": "PlayerTwo"
   }
 }

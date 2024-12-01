@@ -7,6 +7,8 @@ import be.kdg.battleships.ports.in.ResignUseCase;
 import be.kdg.battleships.ports.out.GameSessionRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
 public class DefaultResignUseCase implements ResignUseCase {
 
@@ -21,11 +23,29 @@ public class DefaultResignUseCase implements ResignUseCase {
 
     @Override
     public void resign(ResignCommand resignCommand) {
+        UUID gameSessionId = resignCommand.gameSessionId();
+        UUID playerId = resignCommand.playerId();
 
-        GameSession gameSession = gameSessionRepository.getGameSessionByUUID(resignCommand.gameSessionId());
-        gameSession.resignGame(resignCommand.playerId());
+        // Fetch the game session
+        GameSession gameSession = gameSessionRepository.getGameSessionByUUID(gameSessionId);
+        if (gameSession == null) {
+            throw new IllegalStateException("Game session with ID " + gameSessionId + " does not exist.");
+        }
+
+        // Validate that the resigning player is part of the game
+        if (!isPlayerInGame(gameSession, playerId)) {
+            throw new IllegalStateException("Player with ID " + playerId + " does not belong to this game.");
+        }
+
+        // Process resignation
+        gameSession.resignGame(playerId);
+
+        // Handle game over logic
         gameOverUseCase.handelGameOver(gameSession);
+    }
 
-
+    private boolean isPlayerInGame(GameSession gameSession, UUID playerId) {
+        return (gameSession.getPlayer1() != null && gameSession.getPlayer1().getUuid().equals(playerId)) ||
+                (gameSession.getPlayer2() != null && gameSession.getPlayer2().getUuid().equals(playerId));
     }
 }
