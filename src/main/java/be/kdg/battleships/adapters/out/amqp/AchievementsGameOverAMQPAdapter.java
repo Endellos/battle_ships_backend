@@ -46,7 +46,7 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
             // Send the winner event
             rabbitTemplate.convertAndSend(
                     RabbitMQModuleTopology.ACH_EXCHANGE,
-                    "battleships.user_finished_game_session",
+                    "battleship.user_finished_game_session",
                     EventMessage.builder()
                             .eventHeader(eventHeader)
                             .eventBody(objectMapper.writeValueAsString(winnerEvent))
@@ -79,7 +79,7 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
         Duration duration = Duration.between(gameOverEvent.startTime(), gameOverEvent.endTime());
         int seconds = (int) duration.getSeconds();
 
-        return new PlayerFinishedGameSessionEvent(playerId, "Battleships", sessionId, winner, misses, hits, seconds);
+        return new PlayerFinishedGameSessionEvent(playerId, "Battleship", sessionId, winner, misses, hits, seconds);
 
 
     }
@@ -93,7 +93,7 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
         Duration duration = Duration.between(gameOverEvent.startTime(), gameOverEvent.endTime());
         int seconds = (int) duration.getSeconds();
 
-        return new PlayerFinishedGameSessionEvent(playerId, "Battleships", sessionId, winner, misses, hits, seconds);
+        return new PlayerFinishedGameSessionEvent(playerId, "Battleship", sessionId, winner, misses, hits, seconds);
 
 
     }
