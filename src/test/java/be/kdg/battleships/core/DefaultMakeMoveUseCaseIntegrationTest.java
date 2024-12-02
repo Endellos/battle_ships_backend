@@ -41,9 +41,12 @@ public class DefaultMakeMoveUseCaseIntegrationTest {
 
         // Mock MoveMadePort (external dependency)
         moveMadePort = mock(MoveMadePort.class);
+        gameOverUseCase = mock(DefaultGameOverUseCase.class);
 
         // Initialize DefaultMakeMoveUseCase
         makeMoveUseCase = new DefaultMakeMoveUseCase(activeGameSessionsList, moveMadePort, gameOverUseCase);
+
+        ;
 
         // Set up players and game session
         player1Id = UUID.randomUUID();
@@ -158,4 +161,38 @@ public class DefaultMakeMoveUseCaseIntegrationTest {
         verify(moveMadePort, never()).moveMade(any(), any());
         verify(moveMadePort, never()).shipSunk(any(), any());
     }
+
+    @Test
+    public void testMakeMove_GameOver() {
+        // Arrange
+        // Use the existing game setup with two ships; we'll sink them all.
+        var opponentBoard = gameSession.getBoardForPlayer(gameSession.getOpponentId(player1Id));
+
+        // Hit all cells of the first ship
+        MakeMoveCommand command1 = new MakeMoveCommand(gameSessionId, player1Id, new Coordinate(1, 1));
+        MakeMoveCommand command2 = new MakeMoveCommand(gameSessionId, player1Id, new Coordinate(1, 2));
+        MakeMoveCommand command3 = new MakeMoveCommand(gameSessionId, player1Id, new Coordinate(1, 3));
+
+        // Hit all cells of the second ship
+        MakeMoveCommand command4 = new MakeMoveCommand(gameSessionId, player1Id, new Coordinate(2, 1));
+        MakeMoveCommand command5 = new MakeMoveCommand(gameSessionId, player1Id, new Coordinate(2, 2));
+        MakeMoveCommand command6 = new MakeMoveCommand(gameSessionId, player1Id, new Coordinate(2, 3));
+
+        // Act: Sink all ships
+        makeMoveUseCase.makeMove(command1);
+        makeMoveUseCase.makeMove(command2);
+        makeMoveUseCase.makeMove(command3);
+        makeMoveUseCase.makeMove(command4);
+        makeMoveUseCase.makeMove(command5);
+        makeMoveUseCase.makeMove(command6);
+
+        // Assert: Verify the "game over" handling
+        verify(moveMadePort, times(6)).moveMade(any(MoveMadeEvent.class), eq(gameSessionId));
+        verify(moveMadePort, times(2)).shipSunk(any(ShipSunkEvent.class), eq(gameSessionId));
+        verify(gameOverUseCase, times(1)).handelGameOver(gameSession);
+
+        // Check the game session is marked as over
+        assertEquals(true, gameSession.isGameOver());
+    }
+
 }
