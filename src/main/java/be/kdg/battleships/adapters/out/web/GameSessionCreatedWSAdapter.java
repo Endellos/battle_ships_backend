@@ -1,7 +1,7 @@
 package be.kdg.battleships.adapters.out.web;
 
 import be.kdg.battleships.dtos.BoardDTO;
-import be.kdg.battleships.dtos.GameStartedDTO;
+import be.kdg.battleships.dtos.GameStateDTO;
 import be.kdg.battleships.domain.GameSession;
 import be.kdg.battleships.ports.out.GameSessionCreatedPort;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -40,8 +40,8 @@ public class GameSessionCreatedWSAdapter implements GameSessionCreatedPort {
         }
 
 
-        var gameSessionDtoForUser1 = new GameStartedDTO(gameSession.getUuid(), boardDtoPlayer1, gameSession.getPlayer2().getUsername(), gameSession.getPlayer1().getUsername(), player1first);
-        var gameSessionDtoForUser2 = new GameStartedDTO(gameSession.getUuid(), boardDtoPlayer2, gameSession.getPlayer1().getUsername(), gameSession.getPlayer2().getUsername(), !player1first);
+        var gameSessionDtoForUser1 = new GameStateDTO(gameSession.getUuid(), boardDtoPlayer1, gameSession.getPlayer2().getUsername(), gameSession.getPlayer1().getUsername(), player1first);
+        var gameSessionDtoForUser2 = new GameStateDTO(gameSession.getUuid(), boardDtoPlayer2, gameSession.getPlayer1().getUsername(), gameSession.getPlayer2().getUsername(), !player1first);
 
 
 
