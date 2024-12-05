@@ -67,12 +67,12 @@ public class WSController {
     }
 
     @MessageMapping("/getBattleShipPlayerGameSessionId")
-    public void getBattleShipPlayerGameSessionId(@Payload UUID playerId){
+    public void getBattleShipPlayerGameSessionId(@Payload GetGameSessionIdForPlayerCommand command) {
         // Log or process the incoming message
-        logger.info("Received request for game session id");
+        logger.info("Received request for game session id with playerId: " + command.playerId());
 
-        gameStateUseCase.getGameSessionForPlayer(playerId);
-
+        // Call your service to handle the logic
+        gameStateUseCase.getGameSessionForPlayer(command.playerId());
     }
 
 
