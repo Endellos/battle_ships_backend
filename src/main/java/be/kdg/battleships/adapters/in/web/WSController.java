@@ -9,6 +9,8 @@ import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
 
+import java.util.UUID;
+
 @Controller
 public class WSController {
 
@@ -44,12 +46,12 @@ public class WSController {
 
     }
 
-    @MessageMapping("/getStateOfGameSession")
+    @MessageMapping("/getBattleShipPlayerGameState")
     public void getStateOfGameSession(@Payload GetGameStateCommand command) {
         // Log or process the incoming message
         logger.info("Received request for game state");
 
-logger.info("IM COMING FROM THE FRONTEND: " + command.toString());
+
          gameStateUseCase.getGameState(command);
 
     }
@@ -63,6 +65,17 @@ logger.info("IM COMING FROM THE FRONTEND: " + command.toString());
         // Delegate to your use case or service to process the move
         resignUseCase.resign(command);
     }
+
+    @MessageMapping("/getBattleShipPlayerGameSessionId")
+    public void getBattleShipPlayerGameSessionId(@Payload UUID playerId){
+        // Log or process the incoming message
+        logger.info("Received request for game session id");
+
+        gameStateUseCase.getGameSessionForPlayer(playerId);
+
+    }
+
+
 
 
 }

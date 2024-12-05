@@ -13,7 +13,7 @@ import java.util.UUID;
 @Component
 public class MoveMadeWSAdapter implements MoveMadePort {
 
-    private static final Logger logger = org.slf4j.LoggerFactory.getLogger(GameSessionCreatedWSAdapter.class);
+    private static final Logger logger = org.slf4j.LoggerFactory.getLogger(MoveMadeWSAdapter.class);
     private final ObjectMapper objectMapper;
 
 

@@ -19,5 +19,7 @@ public interface GameSessionRepository {
 
     void updateGameSession(GameSession gameSession);
 
+    GameSession getGameSessionByPlayerId(UUID playerId);
+
 
 }

@@ -20,4 +20,9 @@ public class GetGameStateWSAdapter implements GetGameStatePort {
     public void communicateGameState(GameStateDTO gameState, UUID playerId) {
         messagingTemplate.convertAndSend("/player/"+playerId+"/gameStarts", gameState);
     }
+
+    @Override
+    public void communicateGameSessionForPlayer(UUID gameSessionId, UUID playerId) {
+        messagingTemplate.convertAndSend("/player/"+playerId+"/battleShipSession", gameSessionId);
+    }
 }

@@ -7,4 +7,6 @@ import java.util.UUID;
 public interface GetGameStatePort {
 
     void communicateGameState(GameStateDTO gameState, UUID playerId);
+
+    void communicateGameSessionForPlayer(UUID gameSessionId, UUID playerId);
 }
