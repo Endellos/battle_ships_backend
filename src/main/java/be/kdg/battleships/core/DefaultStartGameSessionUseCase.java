@@ -10,20 +10,20 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 public class DefaultStartGameSessionUseCase implements StartGameSessionUseCase {
 
     private final ObjectMapper objectMapper;
 
     Logger logger = LoggerFactory.getLogger(DefaultStartGameSessionUseCase.class);
-    List<GameSessionCreatedPort> gameSessionCreatedPorts;
 
-    public DefaultStartGameSessionUseCase(ObjectMapper objectMapper, List<GameSessionCreatedPort> gameSessionCreatedPorts) {
+     private  final GameSessionCreatedPort gameSessionCreatedPort;
+
+    public DefaultStartGameSessionUseCase(ObjectMapper objectMapper, GameSessionCreatedPort gameSessionCreatedPort) {
         this.objectMapper = objectMapper;
-        this.gameSessionCreatedPorts = gameSessionCreatedPorts;
 
+
+        this.gameSessionCreatedPort = gameSessionCreatedPort;
     }
 
     @Override
@@ -33,7 +33,8 @@ public class DefaultStartGameSessionUseCase implements StartGameSessionUseCase {
         Player player2 = new Player(command.player2().uuid(), command.player2().username());
 
         GameSession gameSession = new GameSession(player1, player2);
-        gameSessionCreatedPorts.forEach(gameSessionCreatedPort -> gameSessionCreatedPort.gameSessionCreated(gameSession));
+//        gameSessionCreatedPorts.forEach(gameSessionCreatedPort -> gameSessionCreatedPort.gameSessionCreated(gameSession));
+        gameSessionCreatedPort.gameSessionCreated(gameSession);
         logger.info("Game session created: " + gameSession.getUuid());
 
         }

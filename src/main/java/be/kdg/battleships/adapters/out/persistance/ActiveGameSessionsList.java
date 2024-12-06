@@ -60,5 +60,10 @@ public class ActiveGameSessionsList implements GameSessionRepository {
 //        don't do anything
     }
 
+    @Override
+    public GameSession getGameSessionByPlayerId(UUID playerId) {
+        return activeGameSessions.stream().filter(session -> session.getPlayer1().getUuid().equals(playerId) || session.getPlayer2().getUuid().equals(playerId)).findFirst().orElse(null);
+    }
+
 
 }

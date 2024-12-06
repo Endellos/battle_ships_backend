@@ -32,7 +32,7 @@ public class DefaultStartGameSessionUseCaseIntegrationTest {
         GameSessionCreatedPersistAdapter persistAdapter = new GameSessionCreatedPersistAdapter(activeGameSessionsList);
         startGameSessionUseCase = new DefaultStartGameSessionUseCase(
                 new ObjectMapper(),
-                List.of(persistAdapter)
+        persistAdapter
         );
     }
 

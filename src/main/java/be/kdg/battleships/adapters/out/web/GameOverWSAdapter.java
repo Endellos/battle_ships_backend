@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class GameOverWSAdapter implements GameOverPort {
 
-    private static final Logger logger = org.slf4j.LoggerFactory.getLogger(GameSessionCreatedWSAdapter.class);
+    private static final Logger logger = org.slf4j.LoggerFactory.getLogger(GameOverWSAdapter.class);
 
 
 
