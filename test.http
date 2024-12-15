@@ -17,11 +17,11 @@ Authorization: Bearer {{access_token}}
 
 {
   "player1": {
-    "uuid": "cc3e99dc-fde8-404a-8ff2-d8d3837f5d83",
+    "uuid": "a4817746-a087-40b6-af8a-6504fec1b748",
     "username": "PlayerOne"
   },
   "player2": {
-    "uuid": "d6ff89ab-7c78-46b9-b78c-7def15eab9d4",
+    "uuid": "20187e37-ee39-41e2-9dff-339130100048",
     "username": "PlayerTwo"
   }
 }

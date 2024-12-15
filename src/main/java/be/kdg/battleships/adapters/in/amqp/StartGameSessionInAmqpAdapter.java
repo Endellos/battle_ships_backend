@@ -32,15 +32,19 @@ public class StartGameSessionInAmqpAdapter {
         logger.info(eventMessage.toString());
         eventMessage.getEventBody();
         try {
+            // Deserialize the JSON string in eventBody to the appropriate PlayerDTO
             JsonNode rootNode = objectMapper.readTree(eventMessage.getEventBody());
+
+            // Extract player1 and player2 as JsonNode
             JsonNode player1Node = rootNode.path("player1");
             JsonNode player2Node = rootNode.path("player2");
 
-            // Now deserialize the player1 node into the PlayerDTO object
+            // Deserialize each JsonNode into PlayerDTO
             PlayerDTO player1 = objectMapper.treeToValue(player1Node, PlayerDTO.class);
-            PlayerDTO player2 = objectMapper.treeToValue(player2Node, PlayerDTO.class);
+            PlayerDTO player2 = objectMapper.treeToValue(player2Node, PlayerDTO.class); // Assuming player2 is also stored in the same JSON
 
             StartGameSessionCommand startGameSessionCommand = new StartGameSessionCommand(player1, player2);
+            logger.info("Received start game session command: {}", startGameSessionCommand);
             startGameSessionUseCase.startGameSession(startGameSessionCommand);
 
         } catch (JsonProcessingException e) {
