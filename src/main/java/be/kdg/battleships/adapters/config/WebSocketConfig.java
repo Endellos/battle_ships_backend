@@ -64,7 +64,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/ws")  // Endpoint for WebSocket connection
-                .setAllowedOrigins("http://localhost:5173")  // Allow the frontend origin
+                .setAllowedOrigins("http://localhost:5174")  // Allow the frontend origin
                 .addInterceptors(new OriginHandshakeInterceptor()); // Custom HandshakeInterceptor
     }
 
@@ -74,7 +74,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         public boolean beforeHandshake(HandshakeRequest request, HandshakeResponse response, WebSocketHandler wsHandler, Map<String, Object> attributes) throws Exception {
             String origin = request.getHeaders().get("Origin").get(0);
             // Explicitly check if the origin is allowed
-            return "http://localhost:5173".equals(origin); // Allow handshake
+            return "http://localhost:5174".equals(origin); // Allow handshake
 // Reject handshake if origin is not allowed
         }
     }

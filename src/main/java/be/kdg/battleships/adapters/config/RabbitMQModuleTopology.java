@@ -25,8 +25,8 @@ public class RabbitMQModuleTopology {
     // LOBBY EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 
     @Bean
-    DirectExchange lobbyExchange() {
-        DirectExchange exchange = new DirectExchange("lobby_exchange");
+    TopicExchange lobbyExchange() {
+        TopicExchange exchange = new TopicExchange("lobby_exchange");
         amqpAdmin.declareExchange(exchange);
         return exchange;
     }
@@ -42,7 +42,7 @@ public class RabbitMQModuleTopology {
     Binding bindLobbyExchangeToMatchMakingQueue() {
         Binding binding = BindingBuilder.bind(lobbyQueue())
                 .to(lobbyExchange())
-                .with("battleships.match_making");
+                .with("game.battleship.matchmaking");
         amqpAdmin.declareBinding(binding);
         return binding;
     }
