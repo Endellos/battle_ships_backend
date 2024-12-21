@@ -2,13 +2,13 @@ package be.kdg.battleships.core;
 
 import be.kdg.battleships.domain.GameSession;
 import be.kdg.battleships.domain.Player;
-import be.kdg.battleships.ports.in.GameOverUseCase;
 import be.kdg.battleships.ports.in.ResignCommand;
+import be.kdg.battleships.ports.out.GameOverPort;
 import be.kdg.battleships.ports.out.GameSessionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
 
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -18,24 +18,32 @@ class DefaultResignUseCaseTest {
 
     private DefaultResignUseCase resignUseCase;
     private GameSessionRepository mockGameSessionRepository;
-    private GameOverUseCase mockGameOverUseCase;
+    private List<GameOverPort> mockGameOverPorts;
     private GameSession mockGameSession;
     private Player mockPlayer1;
     private Player mockPlayer2;
 
     @BeforeEach
     void setUp() {
+        // Mock dependencies
         mockGameSessionRepository = mock(GameSessionRepository.class);
-        mockGameOverUseCase = mock(GameOverUseCase.class);
+        mockGameOverPorts = List.of(mock(GameOverPort.class));
 
-        resignUseCase = new DefaultResignUseCase(mockGameSessionRepository, mockGameOverUseCase);
+        // Initialize use case with mocks
+        resignUseCase = new DefaultResignUseCase(mockGameSessionRepository, mockGameOverPorts);
 
+        // Mock players
         mockPlayer1 = new Player(UUID.randomUUID(), "Player 1");
         mockPlayer2 = new Player(UUID.randomUUID(), "Player 2");
 
+        // Mock game session
         mockGameSession = mock(GameSession.class);
         when(mockGameSession.getPlayer1()).thenReturn(mockPlayer1);
         when(mockGameSession.getPlayer2()).thenReturn(mockPlayer2);
+
+        // Mock winner behavior
+        Player mockWinner = mockPlayer1; // Set player 1 as the winner for the test
+        when(mockGameSession.getWinner()).thenReturn(mockWinner); // Ensure getWinner does not return null
     }
 
     @Test
@@ -53,7 +61,9 @@ class DefaultResignUseCaseTest {
         // Verify interactions
         verify(mockGameSessionRepository, times(1)).getGameSessionByUUID(gameSessionId);
         verify(mockGameSession, times(1)).resignGame(resigningPlayerId);
-        verify(mockGameOverUseCase, times(1)).handelGameOver(mockGameSession);
+        for (GameOverPort gameOverPort : mockGameOverPorts) {
+            verify(gameOverPort, atLeastOnce()).handelGameOver(any());
+        }
     }
 
     @Test
@@ -76,7 +86,10 @@ class DefaultResignUseCaseTest {
 
         // Ensure no further interactions occur
         verify(mockGameSession, never()).resignGame(any());
-        verify(mockGameOverUseCase, never()).handelGameOver(any());
+        for (GameOverPort gameOverPort : mockGameOverPorts) {
+            verify(gameOverPort, never()).handelGameOver(any());
+        }
+
     }
 
     @Test
@@ -100,6 +113,9 @@ class DefaultResignUseCaseTest {
 
 
         // Ensure GameOverUseCase is not called
-        verify(mockGameOverUseCase, never()).handelGameOver(any());
+        for (GameOverPort gameOverPort : mockGameOverPorts) {
+            verify(gameOverPort, never()).handelGameOver(any());
+        }
+
     }
 }

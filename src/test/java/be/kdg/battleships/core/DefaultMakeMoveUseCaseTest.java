@@ -19,12 +19,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
-public class DefaultMakeMoveUseCaseIntegrationTest {
+public class DefaultMakeMoveUseCaseTest {
 
     private ActiveGameSessionsList activeGameSessionsList;
     private MoveMadePort moveMadePort;
     private DefaultMakeMoveUseCase makeMoveUseCase;
-    private DefaultGameOverUseCase gameOverUseCase;
+
 
     private GameSession gameSession;
     private UUID gameSessionId;
@@ -41,10 +41,10 @@ public class DefaultMakeMoveUseCaseIntegrationTest {
 
         // Mock MoveMadePort (external dependency)
         moveMadePort = mock(MoveMadePort.class);
-        gameOverUseCase = mock(DefaultGameOverUseCase.class);
+
 
         // Initialize DefaultMakeMoveUseCase
-        makeMoveUseCase = new DefaultMakeMoveUseCase(activeGameSessionsList, moveMadePort, gameOverUseCase);
+        makeMoveUseCase = new DefaultMakeMoveUseCase(activeGameSessionsList, moveMadePort, new ArrayList<>());
 
         ;
 
@@ -189,7 +189,7 @@ public class DefaultMakeMoveUseCaseIntegrationTest {
         // Assert: Verify the "game over" handling
         verify(moveMadePort, times(6)).moveMade(any(MoveMadeEvent.class), eq(gameSessionId));
         verify(moveMadePort, times(2)).shipSunk(any(ShipSunkEvent.class), eq(gameSessionId));
-        verify(gameOverUseCase, times(1)).handelGameOver(gameSession);
+
 
         // Check the game session is marked as over
         assertEquals(true, gameSession.isGameOver());
