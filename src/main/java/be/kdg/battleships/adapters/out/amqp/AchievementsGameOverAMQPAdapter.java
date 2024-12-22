@@ -35,6 +35,7 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
         // Create the event headers
         var eventHeader = EventHeader.builder()
                 .eventID(UUID.randomUUID())
+//                todo: match name with the event catalog
                 .eventCatalog(EventCatalog.GAME_OVER_PLAYER_ACHIEVEMENT_EVENT)
                 .build();
 
@@ -43,16 +44,18 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
             var winnerEvent = convertToPlayerFinishedGameSessionEventWinner(gameOverEvent);
             var loserEvent = convertToPlayerFinishedGameSessionEventLoser(gameOverEvent);
 
+            EventMessage eventMessage = EventMessage.builder()
+                    .eventHeader(eventHeader)
+                    .eventBody(objectMapper.writeValueAsString(winnerEvent))
+                    .build();
             // Send the winner event
             rabbitTemplate.convertAndSend(
                     RabbitMQModuleTopology.ACH_EXCHANGE,
                     "battleship.user_finished_game_session",
-                    EventMessage.builder()
-                            .eventHeader(eventHeader)
-                            .eventBody(objectMapper.writeValueAsString(winnerEvent))
-                            .build()
+                    eventMessage
             );
-            log.info("Sent winner event to achievements context");
+
+            log.info("Sent winner event to achievements context: "+eventMessage);
 
             // Send the loser event
             rabbitTemplate.convertAndSend(

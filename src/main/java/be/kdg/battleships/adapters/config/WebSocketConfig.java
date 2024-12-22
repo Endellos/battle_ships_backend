@@ -4,6 +4,7 @@ import jakarta.websocket.HandshakeResponse;
 import jakarta.websocket.server.HandshakeRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -23,6 +24,10 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
 
     private Logger logger = LoggerFactory.getLogger(WebSocketConfig.class);
+    @Value("${frontend.url}")
+    private  String frontendUrl;
+
+    private static String staticFrontendUrl;
 
 //    @Autowired
 //    private JwtDecoder jwtDecoder;
@@ -64,7 +69,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/ws")  // Endpoint for WebSocket connection
-                .setAllowedOrigins("http://localhost:5174")  // Allow the frontend origin
+                .setAllowedOrigins(frontendUrl)  // Allow the frontend origin
                 .addInterceptors(new OriginHandshakeInterceptor()); // Custom HandshakeInterceptor
     }
 
@@ -74,7 +79,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         public boolean beforeHandshake(HandshakeRequest request, HandshakeResponse response, WebSocketHandler wsHandler, Map<String, Object> attributes) throws Exception {
             String origin = request.getHeaders().get("Origin").get(0);
             // Explicitly check if the origin is allowed
-            return "http://localhost:5174".equals(origin); // Allow handshake
+            return staticFrontendUrl.equals(origin); // Allow handshake
 // Reject handshake if origin is not allowed
         }
     }

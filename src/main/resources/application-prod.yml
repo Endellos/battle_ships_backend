@@ -1,0 +1,30 @@
+server:
+  port: ${PORT:8080}
+
+
+spring:
+  config:
+    additional-location: ${SPRING_CONFIG_ADDITIONAL_LOCATION}
+
+
+
+
+
+
+  rabbitmq:
+    host: app_rabbitmq
+    port: 5672
+    username: myuser
+    password: mypassword
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: https://104.40.146.31:8443/realms/BG/protocol/openid-connect/certs
+          issuer-uri: https://104.40.146.31:8443/realms/BG
+
+
+frontend:
+  url: https://gray-pond-06ad62603.4.azurestaticapps.net/
+
