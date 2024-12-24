@@ -1,0 +1,56 @@
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  DOCKER_DRIVER: overlay2
+  DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_TLS_CERTDIR: ""
+
+
+
+build:
+  stage: build
+  image: gradle:8.5.0-jdk17
+  script:
+    - chmod +x gradlew
+    - ./gradlew clean build
+    - ls -l application/build/libs/
+  artifacts:
+    paths:
+      - build/libs/battle_ships_backend-0.0.1-SNAPSHOT.jar
+
+test:
+  stage: test
+  image: gradle:8.5.0-jdk17
+  script:
+    - echo "Running tests..."
+    - ./gradlew test
+    - echo "Tests completed."
+
+
+deploy:
+  stage: deploy
+  image: mcr.microsoft.com/azure-cli:2.50.0
+  script:
+    - echo "Logging into Azure..."
+    - az login --service-principal -u "$AZURE_CLIENT_ID" -p "$AZURE_CLIENT_SECRET" --tenant "$AZURE_TENANT_ID"
+
+    - echo "Setting Azure subscription..."
+    - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+
+    - echo "Creating App Service Plan if it does not exist..."
+    - az appservice plan create --name integ5-app-service-plan --resource-group integ5 --sku B1 --is-linux || echo "App Service Plan already exists"
+
+    - echo "Creating Web App spring-web if it does not exist..."
+    - az webapp create --resource-group integ5 --plan integ5-app-service-plan --name spring-web --runtime "JAVA:17-java17" || echo "Web App already exists"
+
+    - echo "Zipping the JAR file for deployment... i tried the jar it is unstable so i will use the zip file"
+    - zip -r deployment.zip build/libs/battle_ships_backend-0.0.1-SNAPSHOT.jar
+
+    - echo "Deploying Zip File to Azure Web App DEPLOYING THE BACKEND OF BATTLESHIP..."
+    - az webapp deploy --resource-group integ5 --name battleship-web --src-path deployment.zip --type zip --timeout 600
+
+    - echo "Setting app settings for production..."
+    - az webapp config appsettings set --resource-group integ5 --name battleship-web --settings SPRING_PROFILES_ACTIVE=prod
