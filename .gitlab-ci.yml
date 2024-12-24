@@ -26,6 +26,7 @@ test:
   image: gradle:8.5.0-jdk17
   script:
     - echo "Running tests..."
+    - chmod +x gradlew
     - ./gradlew test
     - echo "Tests completed."
 
