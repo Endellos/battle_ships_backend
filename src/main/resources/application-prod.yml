@@ -8,11 +8,8 @@ spring:
 
 
 
-
-
-
   rabbitmq:
-    host: app_rabbitmq
+    host: 108.141.102.187
     port: 5672
     username: myuser
     password: mypassword
@@ -21,10 +18,10 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          jwk-set-uri: https://104.40.146.31:8443/realms/BG/protocol/openid-connect/certs
-          issuer-uri: https://104.40.146.31:8443/realms/BG
+          jwk-set-uri: https://lemur-1.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/certs
+          issuer-uri: https://lemur-1.cloud-iam.com/auth/realms/integ5
 
 
 frontend:
-  url: https://gray-pond-06ad62603.4.azurestaticapps.net/
+  url: https://mango-sky-053dae803.4.azurestaticapps.net
 
