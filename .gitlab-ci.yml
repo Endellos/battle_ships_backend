@@ -43,8 +43,8 @@ deploy:
     - echo "Creating App Service Plan if it does not exist..."
     - az appservice plan create --name integ5-app-service-plan --resource-group integ5 --sku B1 --is-linux || echo "App Service Plan already exists"
 
-    - echo "Creating Web App spring-web if it does not exist..."
-    - az webapp create --resource-group integ5 --plan integ5-app-service-plan --name spring-web --runtime "JAVA:17-java17" || echo "Web App already exists"
+    - echo "Creating Web App battleship-web if it does not exist..."
+    - az webapp create --resource-group integ5 --plan integ5-app-service-plan --name battleship-web --runtime "JAVA:17-java17" || echo "Web App already exists"
 
     - echo "Zipping the JAR file for deployment... i tried the jar it is unstable so i will use the zip file"
     - zip -r deployment.zip build/libs/battle_ships_backend-0.0.1-SNAPSHOT.jar
