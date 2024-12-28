@@ -9,7 +9,6 @@ variables:
   DOCKER_TLS_CERTDIR: ""
 
 
-
 build:
   stage: build
   image: gradle:8.5.0-jdk17
@@ -44,14 +43,14 @@ deploy:
     - echo "Creating App Service Plan if it does not exist..."
     - az appservice plan create --name integ5-app-service-plan --resource-group integ5 --sku B1 --is-linux || echo "App Service Plan already exists"
 
-    - echo "Creating Web App battleship-web if it does not exist..."
-    - az webapp create --resource-group integ5 --plan integ5-app-service-plan --name battleship-web --runtime "JAVA:17-java17" || echo "Web App already exists"
+    - echo "Creating Web App battleship if it does not exist..."
+    - az webapp create --resource-group integ5 --plan integ5-app-service-plan --name battleship --runtime "JAVA:17-java17" || echo "Web App already exists"
 
     - echo "Zipping the JAR file for deployment... i tried the jar it is unstable so i will use the zip file"
     - zip -r deployment.zip build/libs/battle_ships_backend-0.0.1-SNAPSHOT.jar
 
     - echo "Deploying Zip File to Azure Web App DEPLOYING THE BACKEND OF BATTLESHIP..."
-    - az webapp deploy --resource-group integ5 --name battleship-web --src-path deployment.zip --type zip --timeout 600
+    - az webapp deploy --resource-group integ5 --name battleship --src-path deployment.zip --type zip --timeout 600
 
     - echo "Setting app settings for production..."
-    - az webapp config appsettings set --resource-group integ5 --name battleship-web --settings SPRING_PROFILES_ACTIVE=prod
+    - az webapp config appsettings set --resource-group integ5 --name battleship --settings SPRING_PROFILES_ACTIVE=prod
