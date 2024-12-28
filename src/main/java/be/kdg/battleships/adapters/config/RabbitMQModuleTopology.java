@@ -49,8 +49,8 @@ public class RabbitMQModuleTopology {
 
     // Achievement EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
     @Bean
-    DirectExchange achievementExchange() {
-        DirectExchange exchange = new DirectExchange(ACH_EXCHANGE);
+    TopicExchange achievementExchange() {
+        TopicExchange exchange = new TopicExchange(ACH_EXCHANGE);
         amqpAdmin.declareExchange(exchange);
         return exchange;
     }
@@ -69,7 +69,7 @@ public class RabbitMQModuleTopology {
     Binding bindAchievementExchangeToUserFinishedGameSessionQueue() {
         Binding binding = BindingBuilder.bind(userFinishedAGameSessionQueue())
                 .to(achievementExchange())
-                .with("user_finished_game_session");
+                .with("user.finished.game.session.q");
         amqpAdmin.declareBinding(binding);
         return binding;
     }
