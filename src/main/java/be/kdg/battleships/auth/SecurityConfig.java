@@ -1,5 +1,6 @@
 package be.kdg.battleships.auth;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
@@ -31,6 +32,8 @@ import java.util.stream.Collectors;
 @Order(1)
 public class SecurityConfig {
 
+    @Value("${frontend.url}")
+    private  String frontendUrl;
 //    @Bean
 //    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 //        http.cors(Customizer.withDefaults())
@@ -48,7 +51,8 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.cors(cors -> cors.configurationSource(request -> {
                     CorsConfiguration config = new CorsConfiguration();
-                    config.addAllowedOrigin("http://localhost:5174");  // Allow this origin for CORS requests
+//                    config.addAllowedOrigin("http://localhost:5174");  // Allow this origin for CORS requests
+                    config.addAllowedOriginPattern("*");
                     config.addAllowedMethod("*"); // Allow all HTTP methods
                     config.addAllowedHeader("*"); // Allow all headers
                     return config;
@@ -79,7 +83,7 @@ public class SecurityConfig {
     CorsConfigurationSource corsConfigurationSource() {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(Arrays.asList("http://localhost:5174"));  // Allow the frontend origin
+        config.setAllowedOrigins(Arrays.asList(frontendUrl));  // Allow the frontend origin
         config.setAllowedMethods(Arrays.asList("GET", "POST", "OPTIONS"));
         config.setAllowedHeaders(Arrays.asList("*"));
         source.registerCorsConfiguration("/**", config); // Apply CORS globally
