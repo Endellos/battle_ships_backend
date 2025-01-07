@@ -28,12 +28,7 @@ public class GameSession {
     }
 
 
-    public GameSession (Player player1) {
-        this.player1 = player1;
 
-        this.gameStatus = GameStatus.PENDING;
-
-    }
 
     public boolean isGameOver() {
         return gameStatus.equals(GameStatus.ENDED);

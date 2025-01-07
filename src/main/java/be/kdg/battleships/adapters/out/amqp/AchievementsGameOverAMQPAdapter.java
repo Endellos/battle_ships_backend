@@ -7,6 +7,7 @@ import be.kdg.battleships.adapters.config.events.EventMessage;
 import be.kdg.battleships.domain.CellState;
 import be.kdg.battleships.events.GameOverEvent;
 import be.kdg.battleships.events.PlayerFinishedGameSessionEvent;
+import be.kdg.battleships.events.UserPerformance;
 import be.kdg.battleships.ports.out.GameOverPort;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -51,7 +52,7 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
             // Send the winner event
             rabbitTemplate.convertAndSend(
                     RabbitMQModuleTopology.ACH_EXCHANGE,
-                    "battleship.user_finished_game_session",
+                    "user.finished.game.session.q",
                     eventMessage
             );
 
@@ -60,7 +61,7 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
             // Send the loser event
             rabbitTemplate.convertAndSend(
                     RabbitMQModuleTopology.ACH_EXCHANGE,
-                    "battleships.user_finished_game_session",
+                    "user.finished.game.session.q",
                     EventMessage.builder()
                             .eventHeader(eventHeader)
                             .eventBody(objectMapper.writeValueAsString(loserEvent))
@@ -81,8 +82,9 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
         int hits = gameOverEvent.winnerMoves().stream().filter(cellState -> cellState == CellState.HIT).toList().size();
         Duration duration = Duration.between(gameOverEvent.startTime(), gameOverEvent.endTime());
         int seconds = (int) duration.getSeconds();
+        UserPerformance userPerformance = new UserPerformance(winner, hits, misses, seconds);
 
-        return new PlayerFinishedGameSessionEvent(playerId, "Battleship", sessionId, winner, misses, hits, seconds);
+        return new PlayerFinishedGameSessionEvent(playerId, "BattleShip", sessionId, userPerformance);
 
 
     }
@@ -90,13 +92,13 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
     private PlayerFinishedGameSessionEvent convertToPlayerFinishedGameSessionEventLoser(GameOverEvent gameOverEvent) {
         UUID playerId = gameOverEvent.loserId();
         UUID sessionId = gameOverEvent.gameSessionId();
-        boolean winner = true;
+        boolean winner = false;
         int misses = gameOverEvent.loserMoves().stream().filter(cellState -> cellState == CellState.MISS).toList().size();
         int hits = gameOverEvent.loserMoves().stream().filter(cellState -> cellState == CellState.HIT).toList().size();
         Duration duration = Duration.between(gameOverEvent.startTime(), gameOverEvent.endTime());
         int seconds = (int) duration.getSeconds();
-
-        return new PlayerFinishedGameSessionEvent(playerId, "Battleship", sessionId, winner, misses, hits, seconds);
+        UserPerformance userPerformance = new UserPerformance(winner, hits, misses, seconds);
+        return new PlayerFinishedGameSessionEvent(playerId, "BattleShip", sessionId, userPerformance);
 
 
     }
