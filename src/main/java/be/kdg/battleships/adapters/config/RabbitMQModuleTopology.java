@@ -17,8 +17,8 @@ public class RabbitMQModuleTopology {
     public static final String DATA_ANALYTICS_EXCHANGE = "data_analytics_exchange";
 
 
-    @Autowired
-    private AmqpAdmin amqpAdmin;
+//    @Autowired
+//    private AmqpAdmin amqpAdmin;
 
 
 
@@ -27,14 +27,14 @@ public class RabbitMQModuleTopology {
     @Bean
     TopicExchange lobbyExchange() {
         TopicExchange exchange = new TopicExchange("lobby_exchange");
-        amqpAdmin.declareExchange(exchange);
+//        amqpAdmin.declareExchange(exchange);
         return exchange;
     }
 
     @Bean
     Queue lobbyQueue() {
-        Queue queue = new Queue("match_making_q", false);
-        amqpAdmin.declareQueue(queue);
+        Queue queue = new Queue("match_making_q");
+//        amqpAdmin.declareQueue(queue);
         return queue;
     }
 
@@ -43,7 +43,7 @@ public class RabbitMQModuleTopology {
         Binding binding = BindingBuilder.bind(lobbyQueue())
                 .to(lobbyExchange())
                 .with("game.battleship.matchmaking");
-        amqpAdmin.declareBinding(binding);
+//        amqpAdmin.declareBinding(binding);
         return binding;
     }
 
@@ -51,15 +51,15 @@ public class RabbitMQModuleTopology {
     @Bean
     TopicExchange achievementExchange() {
         TopicExchange exchange = new TopicExchange(ACH_EXCHANGE);
-        amqpAdmin.declareExchange(exchange);
+//        amqpAdmin.declareExchange(exchange);
         return exchange;
     }
 
 
     @Bean
     Queue userFinishedAGameSessionQueue() {
-        Queue queue = new Queue(ACH_QUEUE, false);
-        amqpAdmin.declareQueue(queue);
+        Queue queue = new Queue(ACH_QUEUE);
+//        amqpAdmin.declareQueue(queue);
         return queue;
     }
 
@@ -70,7 +70,7 @@ public class RabbitMQModuleTopology {
         Binding binding = BindingBuilder.bind(userFinishedAGameSessionQueue())
                 .to(achievementExchange())
                 .with("user.finished.game.session.q");
-        amqpAdmin.declareBinding(binding);
+//        amqpAdmin.declareBinding(binding);
         return binding;
     }
 
@@ -81,14 +81,14 @@ public class RabbitMQModuleTopology {
     @Bean
     DirectExchange dataAnalyticsExchange() {
         DirectExchange exchange = new DirectExchange(DATA_ANALYTICS_EXCHANGE);
-        amqpAdmin.declareExchange(exchange);
+//        amqpAdmin.declareExchange(exchange);
         return exchange;
     }
 
     @Bean
     Queue dataAnalyticsQueue() {
-        Queue queue = new Queue(DATA_ANALYTICS_QUEUE, false);
-        amqpAdmin.declareQueue(queue);
+        Queue queue = new Queue(DATA_ANALYTICS_QUEUE);
+//        amqpAdmin.declareQueue(queue);
         return queue;
     }
 
@@ -97,7 +97,7 @@ public class RabbitMQModuleTopology {
         Binding binding = BindingBuilder.bind(dataAnalyticsQueue())
                 .to(dataAnalyticsExchange())
                 .with("game.over");
-        amqpAdmin.declareBinding(binding);
+//        amqpAdmin.declareBinding(binding);
         return binding;
     }
 
