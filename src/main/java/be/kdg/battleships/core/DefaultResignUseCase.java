@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -72,11 +73,16 @@ public class DefaultResignUseCase implements ResignUseCase {
         List<CellState> loserMoves;
         try {
             winnerMoves = winner.getMoves().stream().map(Move::cellState).toList();
+
+        } catch (NullPointerException e) {
+            winnerMoves = Collections.emptyList();
+
+        }
+        try {
             loserMoves = loser.getMoves().stream().map(Move::cellState).toList();
         } catch (NullPointerException e) {
-            winnerMoves = new ArrayList<>();
-            loserMoves = new ArrayList<>();
-        }
+            loserMoves = Collections.emptyList();}
+
 
         LocalDateTime startTime = gameSession.getStartTime();
         LocalDateTime endTime = gameSession.getEndTime();

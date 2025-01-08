@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -84,8 +85,6 @@ public class DefaultMakeMoveUseCase implements MakeMoveUseCase {
     }
 
 
-
-
     private GameOverEvent createGameOverEvent(GameSession gameSession) {
         Player winner = gameSession.getWinner();
         UUID loserId = gameSession.getOpponentId(winner.getUuid());
@@ -94,15 +93,20 @@ public class DefaultMakeMoveUseCase implements MakeMoveUseCase {
         List<CellState> loserMoves;
         try {
             winnerMoves = winner.getMoves().stream().map(Move::cellState).toList();
+
+        } catch (NullPointerException e) {
+            winnerMoves = Collections.emptyList();
+
+        }
+        try {
             loserMoves = loser.getMoves().stream().map(Move::cellState).toList();
         } catch (NullPointerException e) {
-            winnerMoves = new ArrayList<>();
-            loserMoves = new ArrayList<>();
+            loserMoves = Collections.emptyList();}
+
+            LocalDateTime startTime = gameSession.getStartTime();
+            LocalDateTime endTime = gameSession.getEndTime();
+            return new GameOverEvent(gameSession.getUuid(), winner.getUuid(), loserId, winnerMoves, loserMoves, startTime, endTime);
         }
 
-        LocalDateTime startTime = gameSession.getStartTime();
-        LocalDateTime endTime = gameSession.getEndTime();
-        return new GameOverEvent(gameSession.getUuid(), winner.getUuid(), loserId, winnerMoves, loserMoves, startTime, endTime);
     }
 
-}

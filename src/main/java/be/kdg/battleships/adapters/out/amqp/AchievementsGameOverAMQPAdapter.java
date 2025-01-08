@@ -56,7 +56,7 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
                     eventMessage
             );
 
-            log.info("Sent winner event to achievements context: " + eventMessage);
+            log.info("Sent winner event to achievements context: " + winnerEvent);
 
             // Send the loser event
             rabbitTemplate.convertAndSend(
@@ -67,7 +67,7 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
                             .eventBody(objectMapper.writeValueAsString(loserEvent))
                             .build()
             );
-            log.info("Sent loser event to achievements context");
+            log.info("Sent loser event to achievements context" + loserEvent);
 
         } catch (JsonProcessingException e) {
             throw new RuntimeException("Failed to serialize event body", e);
