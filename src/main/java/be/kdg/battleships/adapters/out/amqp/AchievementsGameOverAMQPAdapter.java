@@ -82,7 +82,7 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
         int hits = gameOverEvent.winnerMoves().stream().filter(cellState -> cellState == CellState.HIT).toList().size();
         Duration duration = Duration.between(gameOverEvent.startTime(), gameOverEvent.endTime());
         int seconds = (int) duration.getSeconds();
-        UserPerformance userPerformance = new UserPerformance(winner, hits, misses, seconds);
+        UserPerformance userPerformance = new UserPerformance(winner,  misses,hits, seconds);
 
         return new PlayerFinishedGameSessionEvent(playerId, "BattleShip", sessionId, userPerformance);
 
@@ -97,7 +97,7 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
         int hits = gameOverEvent.loserMoves().stream().filter(cellState -> cellState == CellState.HIT).toList().size();
         Duration duration = Duration.between(gameOverEvent.startTime(), gameOverEvent.endTime());
         int seconds = (int) duration.getSeconds();
-        UserPerformance userPerformance = new UserPerformance(winner, hits, misses, seconds);
+        UserPerformance userPerformance = new UserPerformance(winner,  misses,hits, seconds);
         return new PlayerFinishedGameSessionEvent(playerId, "BattleShip", sessionId, userPerformance);
 
 
