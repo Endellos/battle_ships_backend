@@ -18,8 +18,8 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          jwk-set-uri: https://lemur-1.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/certs
-          issuer-uri: https://lemur-1.cloud-iam.com/auth/realms/integ5
+          jwk-set-uri: https://lemur-2.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/certs
+          issuer-uri: https://lemur-2.cloud-iam.com/auth/realms/integ5
 
 
 frontend:
