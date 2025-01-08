@@ -56,7 +56,7 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
                     eventMessage
             );
 
-            log.info("Sent winner event to achievements context: "+eventMessage);
+            log.info("Sent winner event to achievements context: " + eventMessage);
 
             // Send the loser event
             rabbitTemplate.convertAndSend(
@@ -82,9 +82,9 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
         int hits = gameOverEvent.winnerMoves().stream().filter(cellState -> cellState == CellState.HIT).toList().size();
         Duration duration = Duration.between(gameOverEvent.startTime(), gameOverEvent.endTime());
         int seconds = (int) duration.getSeconds();
-        UserPerformance userPerformance = new UserPerformance(winner,  misses,hits, seconds);
+        UserPerformance userPerformance = new UserPerformance(winner, misses, hits, seconds);
 
-        return new PlayerFinishedGameSessionEvent(playerId, "BattleShip", sessionId, userPerformance);
+        return new PlayerFinishedGameSessionEvent(sessionId, "BattleShip", playerId, userPerformance);
 
 
     }
@@ -97,12 +97,11 @@ public class AchievementsGameOverAMQPAdapter implements GameOverPort {
         int hits = gameOverEvent.loserMoves().stream().filter(cellState -> cellState == CellState.HIT).toList().size();
         Duration duration = Duration.between(gameOverEvent.startTime(), gameOverEvent.endTime());
         int seconds = (int) duration.getSeconds();
-        UserPerformance userPerformance = new UserPerformance(winner,  misses,hits, seconds);
-        return new PlayerFinishedGameSessionEvent(playerId, "BattleShip", sessionId, userPerformance);
+        UserPerformance userPerformance = new UserPerformance(winner, misses, hits, seconds);
+        return new PlayerFinishedGameSessionEvent(sessionId, "BattleShip", playerId, userPerformance);
 
 
     }
-
 
 
 }
