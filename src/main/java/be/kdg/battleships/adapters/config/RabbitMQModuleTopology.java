@@ -58,7 +58,7 @@ public class RabbitMQModuleTopology {
 
     @Bean
     Queue userFinishedAGameSessionQueue() {
-        Queue queue = new Queue(ACH_QUEUE);
+        Queue queue = new Queue(ACH_QUEUE, false);
 //        amqpAdmin.declareQueue(queue);
         return queue;
     }
@@ -87,7 +87,7 @@ public class RabbitMQModuleTopology {
 
     @Bean
     Queue dataAnalyticsQueue() {
-        Queue queue = new Queue(DATA_ANALYTICS_QUEUE);
+        Queue queue = new Queue(DATA_ANALYTICS_QUEUE, false);
 //        amqpAdmin.declareQueue(queue);
         return queue;
     }
