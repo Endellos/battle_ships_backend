@@ -33,7 +33,7 @@ public class RabbitMQModuleTopology {
 
     @Bean
     Queue lobbyQueue() {
-        Queue queue = new Queue("match_making_q");
+        Queue queue = new Queue("match_making_q", false);
 //        amqpAdmin.declareQueue(queue);
         return queue;
     }
